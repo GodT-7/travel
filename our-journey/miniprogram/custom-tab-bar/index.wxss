@@ -1,0 +1,75 @@
+.tabbar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 50;
+  display: flex;
+  height: calc(112rpx + env(safe-area-inset-bottom));
+  padding-bottom: env(safe-area-inset-bottom);
+  box-sizing: border-box;
+  background: rgba(255, 253, 249, 0.88);
+  border-top: 1rpx solid #e4dacb;
+}
+
+.tab {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4rpx;
+  color: #8a7d70;
+  font-size: calc(22rpx * var(--fs, 1));
+}
+
+.tab.on {
+  color: #a33b32;
+  font-weight: 650;
+}
+
+.icon {
+  height: 36rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.book {
+  width: 28rpx;
+  height: 32rpx;
+  border: 3rpx solid currentColor;
+  border-radius: 4rpx 8rpx 6rpx 4rpx;
+  position: relative;
+}
+
+.notch {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1rpx;
+  height: 10rpx;
+  background:
+    linear-gradient(135deg, transparent 50%, currentColor 50%) left / 50% 100% no-repeat,
+    linear-gradient(225deg, transparent 50%, currentColor 50%) right / 50% 100% no-repeat;
+}
+
+.person {
+  flex-direction: column;
+}
+
+.head {
+  width: 14rpx;
+  height: 14rpx;
+  border: 3rpx solid currentColor;
+  border-radius: 50%;
+}
+
+.body {
+  width: 26rpx;
+  height: 12rpx;
+  margin-top: 2rpx;
+  border: 3rpx solid currentColor;
+  border-bottom: 0;
+  border-radius: 14rpx 14rpx 0 0;
+}

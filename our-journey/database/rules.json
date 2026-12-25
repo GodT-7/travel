@@ -1,0 +1,18 @@
+{
+  "users": {
+    "read": "auth != null",
+    "write": "auth.openid == doc._openid"
+  },
+  "trips": {
+    "read": "auth != null",
+    "write": "auth != null"
+  },
+  "photos": {
+    "read": "auth != null",
+    "write": "auth != null"
+  },
+  "config": {
+    "read": "auth != null",
+    "write": false
+  }
+}

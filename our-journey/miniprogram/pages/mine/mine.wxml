@@ -1,0 +1,50 @@
+<page-meta page-style="{{pageStyle}}" />
+<view
+  class="charm-root {{hasBg ? 'has-bg' : ''}}"
+  bindtap="onCharmTap"
+  bindtouchstart="onCharmStart"
+  bindlongpress="onCharmHold"
+  bindtouchend="onCharmEnd"
+  bindtouchcancel="onCharmEnd"
+>
+<nav-bar title="我的" back="{{false}}" />
+<view class="head">
+  <button class="avatar-btn" open-type="chooseAvatar" bindchooseavatar="onChooseAvatar" data-no-heart="1" catchlongpress="onCharmSwallow">
+    <view class="avatar fallback">{{initial}}</view>
+    <image wx:if="{{user.avatarUrl}}" class="avatar live" src="{{user.avatarUrl}}" mode="aspectFill" />
+  </button>
+  <view class="name-box">
+    <input
+      class="nick"
+      type="nickname"
+      value="{{nickDraft}}"
+      placeholder="点一下，填入微信昵称"
+      placeholder-class="nick-ph"
+      data-no-heart="1"
+      bindinput="onNickInput"
+      bindblur="onNickBlur"
+    />
+  </view>
+</view>
+<view class="stats">
+  <view class="stat" catchtap="openCatalog" catchlongpress="onCharmSwallow">
+    <view class="num song">{{tripCount}}</view>
+    <view class="label">段旅程</view>
+  </view>
+  <view class="stat" catchtap="openCatalog" catchlongpress="onCharmSwallow">
+    <view class="num song">{{photoCount}}</view>
+    <view class="label">张照片</view>
+  </view>
+</view>
+<view class="offline-note" wx:if="{{fromCache}}">没有网络。数字是刚才已经打开的内容。</view>
+<view class="cloud-note" wx:if="{{!cloudReady}}">还没有连接云开发，现在的回忆只在这台手机里。</view>
+<view class="vow">
+  <view class="face">(♡˙︶˙♡)</view>
+  <view class="line song">这是我和黄静女士一起走过的路</view>
+  <view class="hearts">♡　♡　♡</view>
+</view>
+<view class="setting-btn" catchtap="openSettings" catchlongpress="onCharmSwallow">设置</view>
+<view class="danger" catchtap="onLogout" catchlongpress="onCharmSwallow">退出登录</view>
+<view class="tab-space"></view>
+<charm-layer show="{{splashOn}}" hearts="{{hearts}}" binddone="onSplashDone" />
+</view>

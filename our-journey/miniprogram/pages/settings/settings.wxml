@@ -1,0 +1,108 @@
+<page-meta page-style="{{pageStyle}}" />
+<view
+  class="charm-root {{hasBg ? 'has-bg' : ''}}"
+  bindtap="onCharmTap"
+  bindtouchstart="onCharmStart"
+  bindlongpress="onCharmHold"
+  bindtouchend="onCharmEnd"
+  bindtouchcancel="onCharmEnd"
+>
+<nav-bar title="设置" />
+<view class="block">
+  <view class="label">文字大小</view>
+  <view class="sample song">这是我和黄静女士一起走过的路</view>
+  <slider
+    class="slider"
+    min="100"
+    max="600"
+    step="10"
+    value="{{fontPercent}}"
+    activeColor="#a33b32"
+    backgroundColor="#e4dacb"
+    block-size="22"
+    show-value
+    bindchanging="onSlide"
+    bindchange="onSlideEnd"
+  />
+  <view class="hint">拖动进度条。最右边会变得非常大。当前 {{fontPercent}}%</view>
+</view>
+<view class="block">
+  <view class="label">背景图</view>
+  <view class="hint">这张图只属于当前登录的微信。每个微信各自一张，会出现在所有界面后面。不设置时，仍用现在的默认背景。</view>
+  <view class="preview" wx:if="{{bgPath}}">
+    <image src="{{bgPath}}" mode="aspectFill" />
+  </view>
+  <view class="preview empty" wx:else>默认背景</view>
+  <view class="solid-btn choose" catchtap="chooseBg" catchlongpress="onCharmSwallow">选择背景图</view>
+  <view class="danger" wx:if="{{bgPath}}" catchtap="clearBg" catchlongpress="onCharmSwallow">恢复默认背景</view>
+</view>
+<view class="block">
+  <view class="label">入场动画背景</view>
+  <view class="hint">这张图会上传到云。每个人打开小程序时，入场动画都用这一张。不设置时，仍是原来的米色。</view>
+  <view class="preview" wx:if="{{splashPath}}">
+    <image src="{{splashPath}}" mode="aspectFill" />
+  </view>
+  <view class="preview empty" wx:else>米色背景</view>
+  <view class="solid-btn choose" catchtap="chooseSplash" catchlongpress="onCharmSwallow">{{splashSaving ? '正在上传' : '选择入场背景'}}</view>
+  <view class="danger" wx:if="{{splashPath && !splashSaving}}" catchtap="clearSplash" catchlongpress="onCharmSwallow">恢复米色背景</view>
+</view>
+<view class="block">
+  <view class="label">下载全部旅程</view>
+  <view class="hint">照片放的是预览图，比原图小很多。视频仍是原来的视频。打好后会说明怎么保存：手机发给文件传输助手，再从聊天里存到手机；电脑微信可以自己选文件夹。单张存进相册仍是原图。</view>
+  <view class="solid-btn choose" catchtap="download" catchlongpress="onCharmSwallow">{{packing ? '正在打包' : '下载全部旅程'}}</view>
+</view>
+<view class="block users" wx:if="{{superUser}}">
+  <view class="label">旅程分类</view>
+  <view class="hint">点下面的名字和圆点，给这段旅程换分类。新分类会出现在目录里，并单独占一行写出名字。</view>
+  <input
+    class="name-input"
+    placeholder="新分类的名字"
+    maxlength="20"
+    value="{{newCategoryName}}"
+    bindinput="onCategoryName"
+  />
+  <view class="palette">
+    <view
+      wx:for="{{palette}}"
+      wx:key="*this"
+      class="dot {{newColor === item ? 'picked' : ''}}"
+      style="background: {{item}};"
+      data-color="{{item}}"
+      catchtap="pickColor"
+      catchlongpress="onCharmSwallow"
+    ></view>
+  </view>
+  <view class="solid-btn choose" catchtap="addCategory" catchlongpress="onCharmSwallow">新增分类</view>
+  <view class="user" wx:for="{{categoryTrips}}" wx:key="_id">
+    <view class="openid">{{item.title}}</view>
+    <picker
+      mode="selector"
+      range="{{categoryNames}}"
+      value="{{item.categoryIndex}}"
+      data-id="{{item._id}}"
+      bindchange="onPickCategory"
+    >
+      <view class="cat-pick">
+        <view class="dot" style="background: {{item.color}};"></view>
+        <text class="cat-name">{{item.categoryName}}</text>
+      </view>
+    </picker>
+  </view>
+</view>
+<view class="block users" wx:if="{{superUser}}">
+  <view class="label">登录用户</view>
+  <view class="hint">这里列出登录过的 openid。点右边可以在 admin 和 guest 之间切换。</view>
+  <view class="user" wx:for="{{users}}" wx:key="openid">
+    <view class="openid">{{item.nickName ? item.nickName + '  ' : ''}}{{item.openid}}</view>
+    <view
+      class="role {{item.super ? 'locked' : ''}}"
+      data-openid="{{item.openid}}"
+      data-role="{{item.role}}"
+      data-locked="{{item.super ? 'yes' : ''}}"
+      catchtap="toggleRole"
+      catchlongpress="onCharmSwallow"
+    >{{item.super ? 'admin' : item.role}}</view>
+  </view>
+</view>
+<charm-layer show="{{splashOn}}" hearts="{{hearts}}" binddone="onSplashDone" />
+</view>

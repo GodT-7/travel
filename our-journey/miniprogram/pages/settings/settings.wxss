@@ -1,0 +1,139 @@
+.block {
+  margin: 28rpx 32rpx 0;
+  padding: 28rpx 24rpx 12rpx;
+  background: rgba(255, 253, 249, 0.92);
+  border: 1rpx solid #e4dacb;
+  border-radius: 24rpx;
+}
+
+.label {
+  font-size: calc(30rpx * var(--fs, 1));
+  font-weight: 650;
+}
+
+.sample {
+  margin-top: 16rpx;
+  line-height: 1.5;
+}
+
+.slider {
+  margin: 20rpx 8rpx 0;
+}
+
+.hint {
+  margin: 8rpx 0 16rpx;
+  color: #6f6458;
+  font-size: calc(24rpx * var(--fs, 1));
+  line-height: 1.6;
+}
+
+.preview {
+  height: 280rpx;
+  border-radius: 20rpx;
+  overflow: hidden;
+  background: #efe8dc;
+}
+
+.preview image {
+  width: 100%;
+  height: 100%;
+}
+
+.preview.empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #8a7d70;
+}
+
+.choose {
+  margin: 24rpx 0 12rpx;
+}
+
+.danger {
+  padding-bottom: 20rpx;
+}
+
+.users {
+  padding-bottom: 24rpx;
+}
+
+.user {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  padding: 18rpx 0;
+  border-top: 1rpx solid #efe6da;
+}
+
+.openid {
+  flex: 1;
+  min-width: 0;
+  word-break: break-all;
+  font-size: calc(24rpx * var(--fs, 1));
+  line-height: 1.4;
+}
+
+.role {
+  flex: none;
+  padding: 6rpx 18rpx;
+  border-radius: 999rpx;
+  border: 1rpx solid #a33b32;
+  color: #a33b32;
+  font-size: calc(24rpx * var(--fs, 1));
+}
+
+.role.locked {
+  border-color: #cfc3b4;
+  color: #8a7d70;
+}
+
+.dot {
+  flex: none;
+  width: 28rpx;
+  height: 28rpx;
+  border-radius: 50%;
+  box-shadow: 0 0 0 6rpx rgba(255, 255, 255, 0.9);
+}
+
+.dot.red {
+  background: #c23b32;
+}
+
+.dot.yellow {
+  background: #e2b43a;
+}
+
+.name-input {
+  margin-top: 16rpx;
+  padding: 18rpx 20rpx;
+  border-radius: 16rpx;
+  background: rgba(255, 253, 249, 0.86);
+  font-size: calc(28rpx * var(--fs, 1));
+}
+
+.palette {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18rpx;
+  margin: 20rpx 0 8rpx;
+}
+
+.dot.picked {
+  box-shadow: 0 0 0 6rpx #221c16;
+}
+
+.cat-pick {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+}
+
+.cat-name {
+  max-width: 220rpx;
+  font-size: calc(22rpx * var(--fs, 1));
+  color: #6f6458;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}

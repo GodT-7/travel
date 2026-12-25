@@ -1,0 +1,135 @@
+page {
+  background-color: #f7f3ec;
+  background-image: var(--bg, none);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  color: #221c16;
+  font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  font-size: calc(28rpx * var(--fs, 1));
+  line-height: 1.6;
+}
+
+.song {
+  font-family: "Songti SC", "STSong", "SimSun", serif;
+}
+
+button {
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+  text-align: center;
+}
+
+button::after {
+  border: none;
+}
+
+.solid-btn {
+  margin: 32rpx;
+  height: 88rpx;
+  border-radius: 24rpx;
+  background: #221c16;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: calc(30rpx * var(--fs, 1));
+}
+
+.solid-btn.disabled {
+  opacity: 0.55;
+}
+
+.danger {
+  display: block;
+  text-align: center;
+  color: #a33b32;
+  font-size: calc(28rpx * var(--fs, 1));
+  padding: 8rpx 32rpx 36rpx;
+}
+
+.field-label {
+  margin: 24rpx 32rpx 12rpx;
+  color: #6f6458;
+  font-size: calc(26rpx * var(--fs, 1));
+}
+
+.field {
+  margin: 0 32rpx;
+  min-height: 84rpx;
+  padding: 20rpx 24rpx;
+  background: #fff;
+  border: 1rpx solid #e4dacb;
+  border-radius: 20rpx;
+  box-sizing: border-box;
+  font-size: calc(28rpx * var(--fs, 1));
+}
+
+.field.ghost {
+  color: #a89888;
+}
+
+.field.area {
+  min-height: 176rpx;
+  width: auto;
+}
+
+.row2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16rpx;
+  margin: 0 32rpx;
+}
+
+.row2 .field {
+  margin: 0;
+}
+
+.offline-note {
+  margin: 12rpx 32rpx 0;
+  color: #8a4b12;
+  font-size: calc(24rpx * var(--fs, 1));
+}
+
+.charm-root {
+  min-height: 100vh;
+}
+
+.charm-root.has-bg .screen {
+  background-color: transparent;
+  background-image: none;
+}
+
+.read-wait {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  margin: 12rpx 32rpx 0;
+  color: #6f6458;
+  font-size: calc(26rpx * var(--fs, 1));
+  line-height: 1.5;
+}
+
+.batch .read-wait {
+  margin: 8rpx 0 0;
+}
+
+.read-spin {
+  width: 36rpx;
+  height: 36rpx;
+  flex: 0 0 36rpx;
+  box-sizing: border-box;
+  border: 4rpx solid #e4dacb;
+  border-top-color: #a33b32;
+  border-radius: 50%;
+  animation: read-spin 0.7s linear infinite;
+}
+
+@keyframes read-spin {
+  to { transform: rotate(360deg); }
+}

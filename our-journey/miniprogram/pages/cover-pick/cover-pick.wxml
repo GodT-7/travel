@@ -1,0 +1,26 @@
+<page-meta page-style="{{pageStyle}}" />
+<view
+  class="charm-root {{hasBg ? 'has-bg' : ''}}"
+  bindtap="onCharmTap"
+  bindtouchstart="onCharmStart"
+  bindlongpress="onCharmHold"
+  bindtouchend="onCharmEnd"
+  bindtouchcancel="onCharmEnd"
+>
+<nav-bar title="选择封面" />
+<view class="intro">点一张照片。它会成为封面，仍然留在这段旅程里。</view>
+<view class="empty" wx:if="{{!photos.length && !failed}}">这段还没有照片，可以返回后从相册另选一张。</view>
+<view class="grid">
+  <image
+    wx:for="{{photos}}"
+    wx:key="_id"
+    src="{{item.fileId}}"
+    mode="aspectFill"
+    data-index="{{index}}"
+    data-no-heart="1"
+    catchtap="pick"
+    catchlongpress="onCharmSwallow"
+  />
+</view>
+<charm-layer show="{{splashOn}}" hearts="{{hearts}}" binddone="onSplashDone" />
+</view>

@@ -1,0 +1,35 @@
+<page-meta page-style="{{pageStyle}}" />
+<view
+  class="charm-root {{hasBg ? 'has-bg' : ''}}"
+  bindtap="onCharmTap"
+  bindtouchstart="onCharmStart"
+  bindlongpress="onCharmHold"
+  bindtouchend="onCharmEnd"
+  bindtouchcancel="onCharmEnd"
+>
+<view class="screen" catchtap="skip" catchlongpress="onCharmSwallow">
+  <image
+    wx:if="{{src && !failed}}"
+    class="bg"
+    src="{{src}}"
+    mode="aspectFill"
+    bindload="onImgLoad"
+    binderror="onImgError"
+  />
+  <view class="bg fallback" wx:else></view>
+  <view class="timer" style="top: {{statusBarHeight}}px;">
+    <view class="timer-bar {{ticking ? 'run' : ''}}"></view>
+  </view>
+  <nav-bar back light background="transparent" title="" />
+  <view class="skip">轻点跳过</view>
+  <view class="bottom" wx:if="{{trip}}">
+    <view class="name song">{{trip.title}}</view>
+    <view class="meta">{{dateText}}</view>
+    <view class="meta" wx:if="{{trip.location}}">{{trip.location}}</view>
+    <view class="meta">2 秒后进入</view>
+  </view>
+  <view class="miss" wx:if="{{loadError}}" catchtap="retry" catchlongpress="onCharmSwallow">没有加载出来
+点此重试</view>
+</view>
+<charm-layer show="{{splashOn}}" hearts="{{hearts}}" binddone="onSplashDone" />
+</view>

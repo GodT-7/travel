@@ -1,0 +1,120 @@
+<page-meta page-style="{{pageStyle}}" />
+<view
+  class="charm-root {{hasBg ? 'has-bg' : ''}}"
+  bindtap="onCharmTap"
+  bindtouchstart="onCharmStart"
+  bindlongpress="onCharmHold"
+  bindtouchend="onCharmEnd"
+  bindtouchcancel="onCharmEnd"
+>
+<view class="place-mask" wx:if="{{placeOpen}}" catchtap="closePlaces" catchlongpress="onCharmSwallow"></view>
+<view class="catalog-head">
+<nav-bar title="唐鸿坤和黄静的旅程" back="{{false}}" />
+<view class="intro-row">
+  <view class="intro">和你走过的路</view>
+  <view class="intro-actions {{placeOpen ? 'open' : ''}}">
+    <view class="layout-btn" catchtap="cycleLayout" catchlongpress="onCharmSwallow">{{layoutName}}</view>
+    <view class="place-btn" catchtap="togglePlaces" catchlongpress="onCharmSwallow">
+      <view class="caret {{placeOpen ? 'up' : ''}}"></view>
+    </view>
+    <view class="place-menu" wx:if="{{placeOpen}}">
+      <view class="place-empty" wx:if="{{!places.length}}">还没有地点</view>
+      <view
+        wx:for="{{places}}"
+        wx:key="id"
+        class="place-item"
+        data-id="{{item.id}}"
+        catchtap="openPlace"
+        catchlongpress="onCharmSwallow"
+      >{{item.label}}</view>
+    </view>
+  </view>
+</view>
+</view>
+<view class="offline-note" wx:if="{{fromCache}}">没有网络。这是刚才已经打开的内容。</view>
+
+<view class="state" wx:if="{{loading}}">正在打开</view>
+
+<view class="state" wx:elif="{{failed}}">
+  <view>{{failText}}</view>
+  <view class="retry" catchtap="retry" catchlongpress="onCharmSwallow">点此重试</view>
+</view>
+
+<view class="empty" wx:elif="{{!sections.length}}">
+  <view class="empty-title song">还没有旅程</view>
+  <view class="empty-copy">你们一起去过的地方
+会在这里一段一段收好</view>
+  <view class="write" catchtap="create" catchlongpress="onCharmSwallow">写下第一段</view>
+</view>
+
+<view class="list" wx:else>
+  <block wx:for="{{sections}}" wx:key="id">
+    <view class="cat-head">
+      <view class="cat-mark" style="background: {{item.color}};"></view>
+      <text>{{item.name}}</text>
+    </view>
+    <block wx:for="{{item.groups}}" wx:for-item="group" wx:key="key">
+    <view class="year">{{group.year}}</view>
+    <view class="trips layout-{{layout}}">
+      <view
+        class="poster"
+        id="{{trip.anchor}}"
+        wx:for="{{group.trips}}"
+        wx:for-item="trip"
+        wx:key="_id"
+        data-id="{{trip._id}}"
+        data-no-heart="1"
+        catchtap="openTrip"
+        catchlongpress="onCharmSwallow"
+      >
+        <block wx:if="{{trip.listCoverFileId}}">
+          <image
+            wx:if="{{!coverFailed[trip._id]}}"
+            class="poster-img"
+            src="{{trip.listCoverFileId}}"
+            mode="aspectFill"
+            data-id="{{trip._id}}"
+            binderror="onCoverError"
+          />
+          <view wx:else class="poster-fail" data-id="{{trip._id}}" catchtap="retryCover" catchlongpress="onCharmSwallow">没有加载出来
+点此重试</view>
+          <view class="count">{{trip.photoCount || 0}} 张</view>
+          <view class="scrim">
+            <view class="poster-title song">{{trip.title}}</view>
+            <view class="poster-meta">{{trip.meta}}</view>
+          </view>
+        </block>
+        <view class="plain" wx:else>
+          <view class="count">{{trip.photoCount || 0}} 张</view>
+          <view class="plain-title song">{{trip.title}}</view>
+          <view class="plain-meta">{{trip.meta}}</view>
+        </view>
+        <view class="cat-dot" style="background: {{trip.color}};"></view>
+        <view
+          wx:if="{{trip.pendingUpload}}"
+          class="flag wait"
+          data-id="{{trip._id}}"
+          data-no-heart="1"
+          catchtap="uploadOne"
+          catchlongpress="onCharmSwallow"
+        >{{trip.uploading ? '正在上传' : '未上传'}}</view>
+        <view class="flag-row" wx:else>
+          <view class="flag ok" catchtap="onCharmSwallow" catchlongpress="onCharmSwallow">已上传</view>
+          <view
+            wx:if="{{admin}}"
+            class="flag access {{trip.access === 'hidden' ? 'hidden' : ''}}"
+            data-id="{{trip._id}}"
+            data-no-heart="1"
+            catchtap="setTripAccess"
+            catchlongpress="onCharmSwallow"
+          >{{trip.access === 'hidden' ? '隐藏' : '普通'}}</view>
+        </view>
+      </view>
+    </view>
+    </block>
+  </block>
+  <view class="fab" catchtap="create" catchlongpress="onCharmSwallow">＋ 新旅程</view>
+</view>
+<view class="tab-space"></view>
+<charm-layer show="{{splashOn}}" hearts="{{hearts}}" binddone="onSplashDone" />
+</view>

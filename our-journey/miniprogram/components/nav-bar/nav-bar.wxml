@@ -1,0 +1,8 @@
+<view class="nav {{light ? 'light' : ''}}" style="background: {{background}}; padding-top: {{statusBarHeight}}px;">
+  <view class="row">
+    <view class="back" wx:if="{{back}}" catchtap="onBack">〈</view>
+    <view class="back" wx:else></view>
+    <view class="title">{{title}}</view>
+    <view class="capsule-space"></view>
+  </view>
+</view>

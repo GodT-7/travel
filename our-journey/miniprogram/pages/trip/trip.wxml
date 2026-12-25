@@ -1,0 +1,94 @@
+<page-meta page-style="{{pageStyle}}{{dragging ? 'overflow: hidden;' : ''}}" />
+<view
+  class="charm-root {{hasBg ? 'has-bg' : ''}}"
+  bindtap="onCharmTap"
+  bindtouchstart="onCharmStart"
+  bindlongpress="onCharmHold"
+  bindtouchend="onCharmEnd"
+  bindtouchcancel="onCharmEnd"
+>
+<view class="trip-head">
+<nav-bar title="{{navTitle}}" />
+</view>
+<view class="fail" wx:if="{{failed}}">
+  <view>{{failText}}</view>
+  <view class="retry" catchtap="retry" catchlongpress="onCharmSwallow">点此重试</view>
+</view>
+<block wx:elif="{{trip}}">
+  <view class="offline-note" wx:if="{{fromCache}}">没有网络。这是刚才已经打开的内容。</view>
+  <view class="article">
+    <view class="headline song">{{trip.title}}</view>
+    <view class="story" wx:if="{{trip.story}}">{{trip.story}}</view>
+    <view class="meta-row" wx:if="{{!trip.location}}">
+      <text class="when">{{dateText}}</text>
+      <text class="edit" catchtap="edit" catchlongpress="onCharmSwallow">编辑</text>
+    </view>
+    <block wx:else>
+      <view class="when">{{dateText}}</view>
+      <view class="meta-row">
+        <text class="where">{{trip.location}}</text>
+        <text class="edit" catchtap="edit" catchlongpress="onCharmSwallow">编辑</text>
+      </view>
+    </block>
+  </view>
+  <view class="layout-row">
+    <view class="layout-btn" catchtap="toggleSelect" catchlongpress="onCharmSwallow">{{selecting ? '取消' : '选择'}}</view>
+    <view class="layout-btn" catchtap="cycleLayout" catchlongpress="onCharmSwallow">{{layoutName}}</view>
+  </view>
+  <view class="no-photo" wx:if="{{!photos.length}}">还没有照片</view>
+  <view class="photos {{layout}}" wx:else>
+    <view class="cell {{dragging && index === dragIndex ? 'lift' : ''}}" wx:for="{{photos}}" wx:key="_id" data-id="{{item._id}}" data-index="{{index}}">
+      <view
+        class="photo {{selecting && item.picked ? 'picked' : ''}}"
+        data-index="{{index}}"
+        data-no-heart="1"
+        catchtap="openPhoto"
+        catchlongpress="onPhotoHold"
+        bindtouchstart="onPhotoStart"
+        bindtouchmove="onPhotoMove"
+        bindtouchend="onPhotoEnd"
+        bindtouchcancel="onPhotoEnd"
+      >
+        <image
+          wx:if="{{!item.failed && item.src}}"
+          class="pic"
+          src="{{item.src}}"
+          mode="{{layout === 'full' ? 'widthFix' : 'aspectFill'}}"
+          data-index="{{index}}"
+          binderror="onPhotoError"
+        />
+        <view wx:elif="{{item.kind === 'video'}}" class="pic-hold">视频</view>
+        <view wx:elif="{{!item.src}}" class="pic-hold"></view>
+        <view wx:else class="pic-fail" data-index="{{index}}" catchtap="retryPhoto" catchlongpress="onCharmSwallow">没有加载出来
+点此重试</view>
+        <view class="cap" wx:if="{{item.caption}}">{{item.caption}}</view>
+        <view class="hide-tag" wx:if="{{admin && item.access === 'hidden'}}">隐藏</view>
+        <view class="live-tag" wx:if="{{item.kind === 'video'}}">视频</view>
+        <view class="live-tag" wx:elif="{{item.liveFileId}}">实况</view>
+        <view class="pick-mark {{item.picked ? 'on' : ''}}" wx:if="{{selecting}}">{{item.picked ? '✓' : ''}}</view>
+      </view>
+    </view>
+  </view>
+  <view class="dock-space"></view>
+  <view class="dock batch {{admin ? 'four' : ''}}" wx:if="{{selecting}}">
+    <view catchtap="batchDownload" catchlongpress="onCharmSwallow">下载{{pickedCount ? ' ' + pickedCount : ''}}</view>
+    <view catchtap="batchDelete" catchlongpress="onCharmSwallow">删除{{pickedCount ? ' ' + pickedCount : ''}}</view>
+    <view catchtap="batchCaption" catchlongpress="onCharmSwallow">同一条简介</view>
+    <view wx:if="{{admin}}" catchtap="batchAccess" catchlongpress="onCharmSwallow">隐藏</view>
+  </view>
+  <view class="dock" wx:else>
+    <view catchtap="upload" catchlongpress="onCharmSwallow">上传</view>
+    <view catchtap="browse" catchlongpress="onCharmSwallow">一张张看</view>
+    <view catchtap="autoplay" catchlongpress="onCharmSwallow">自动播放</view>
+    <button open-type="share" catchtap="onCharmSwallow" catchlongpress="onCharmSwallow">分享这段</button>
+  </view>
+</block>
+<canvas type="2d" id="shareCanvas" class="share-canvas"></canvas>
+<image wx:if="{{dragging && dragSrc}}" class="ghost" src="{{dragSrc}}" mode="aspectFill" style="left: {{dragX}}px; top: {{dragY}}px;" />
+<view class="tray" wx:if="{{dragging}}">
+  <view class="tray-item {{dropZone === 'delete' ? 'on' : ''}}">删除</view>
+  <view class="tray-item {{dropZone === 'caption' ? 'on' : ''}}">{{dragHasCaption ? '修改简介' : '增加简介'}}</view>
+  <view class="tray-item {{dropZone === 'access' ? 'on' : ''}}" wx:if="{{admin}}">{{dragAccessText}}</view>
+</view>
+<charm-layer show="{{splashOn}}" hearts="{{hearts}}" binddone="onSplashDone" />
+</view>

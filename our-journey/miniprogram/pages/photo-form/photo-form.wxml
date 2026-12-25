@@ -1,0 +1,83 @@
+<page-meta page-style="{{pageStyle}}" />
+<view
+  class="charm-root {{hasBg ? 'has-bg' : ''}}"
+  bindtap="onCharmTap"
+  bindtouchstart="onCharmStart"
+  bindlongpress="onCharmHold"
+  bindtouchend="onCharmEnd"
+  bindtouchcancel="onCharmEnd"
+>
+<nav-bar title="{{batch ? '上传' : '这张照片'}}" />
+<block wx:if="{{batch}}">
+  <view class="read-wait" wx:if="{{picking}}">
+    <view class="read-spin"></view>
+    <text>正在向微信读取原图。只在 iCloud 的照片会先下载，请稍等。</text>
+  </view>
+  <view class="intro">相册每次最多选 20 张照片或视频。选完就先列出这 20 张，小图随后补上。点其中一张，再写这一张的简介。也可以直接拍照，拍完先放在这一页，点保存再上传。</view>
+  <view class="pick">
+    <view
+      class="thumb {{selected === index ? 'on' : ''}}"
+      wx:for="{{drafts}}"
+      wx:key="key"
+      data-index="{{index}}"
+      data-no-heart="1"
+      catchtap="selectDraft"
+      catchlongpress="onCharmSwallow"
+    >
+      <image wx:if="{{item.posterPath}}" src="{{item.posterPath}}" mode="aspectFill" />
+      <view wx:elif="{{item.kind === 'video'}}" class="hold">视频</view>
+      <view wx:else class="hold">已选</view>
+      <view class="live-mini" wx:if="{{item.kind === 'video'}}">视频</view>
+      <view class="live-mini" wx:elif="{{item.livePath}}">实况</view>
+      <view class="x" data-index="{{index}}" catchtap="removeDraft" catchlongpress="onCharmSwallow">×</view>
+    </view>
+    <view class="add" catchtap="choose" catchlongpress="onCharmSwallow">＋</view>
+  </view>
+  <block wx:if="{{drafts.length}}">
+    <view class="field-label">这一张的简介</view>
+    <textarea
+      class="field area"
+      maxlength="200"
+      placeholder="可以不写"
+      placeholder-class="ghost"
+      value="{{caption}}"
+      data-no-heart="1"
+      auto-height
+      bindinput="onCaption"
+    />
+    <view class="intro after">简介只属于当前点中的这一张。可以不写。</view>
+  </block>
+</block>
+<block wx:else>
+  <view class="read-wait" wx:if="{{picking}}">
+    <view class="read-spin"></view>
+    <text>正在向微信读取原图。只在 iCloud 的照片会先下载，请稍等。</text>
+  </view>
+  <view class="intro">改的是这一张照片和它的简介</view>
+  <view class="photo" catchtap="choose" catchlongpress="onCharmSwallow">
+    <image wx:if="{{preview && !failed && kind !== 'video'}}" src="{{preview}}" mode="aspectFit" />
+    <image wx:elif="{{kind === 'video' && preview}}" src="{{preview}}" mode="aspectFit" />
+    <view wx:elif="{{kind === 'video'}}" class="empty">视频</view>
+    <view wx:elif="{{holding}}" class="empty">已选</view>
+    <view wx:else class="empty">选择一张照片</view>
+    <view class="live-mini single" wx:if="{{kind === 'video'}}">视频</view>
+    <view class="live-mini single" wx:elif="{{live && preview && !failed}}">实况</view>
+  </view>
+  <view class="rechoose" wx:if="{{preview}}" catchtap="choose" catchlongpress="onCharmSwallow">重新选择这一张</view>
+  <view class="field-label">简介</view>
+  <textarea
+    class="field area"
+    maxlength="200"
+    placeholder="可以不写"
+    placeholder-class="ghost"
+    value="{{caption}}"
+    data-no-heart="1"
+    auto-height
+    bindinput="onCaption"
+  />
+  <view class="intro after">可以不写。已有简介就在这里修改，删空再保存就是去掉简介。</view>
+</block>
+<view wx:if="{{batch}}" class="shoot {{saving || picking ? 'disabled' : ''}}" catchtap="shoot" catchlongpress="onCharmSwallow">拍照</view>
+<view class="solid-btn {{saving ? 'disabled' : ''}}" catchtap="save" catchlongpress="onCharmSwallow">保存</view>
+<charm-layer show="{{splashOn}}" hearts="{{hearts}}" binddone="onSplashDone" />
+</view>

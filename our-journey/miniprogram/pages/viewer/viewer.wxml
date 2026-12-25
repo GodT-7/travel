@@ -1,0 +1,138 @@
+<page-meta page-style="{{pageStyle}}" />
+<view
+  class="charm-root {{hasBg ? 'has-bg' : ''}}"
+  bindtap="onCharmTap"
+  bindtouchstart="onCharmStart"
+  bindlongpress="onCharmHold"
+  bindtouchend="onCharmEnd"
+  bindtouchcancel="onCharmEnd"
+>
+<view class="screen">
+  <view class="timer" wx:if="{{autoplay}}" style="top: {{statusBarHeight}}px;">
+    <view class="timer-bar {{progressOn ? 'run' : ''}}"></view>
+  </view>
+  <view class="fail" wx:if="{{failed}}">
+    <view>{{failText}}</view>
+    <view class="retry" catchtap="retryLoad" catchlongpress="onCharmSwallow">点此重试</view>
+  </view>
+  <block wx:else>
+    <swiper
+      class="swiper"
+      current="{{index}}"
+      duration="280"
+      circular="{{false}}"
+      disable-touch="{{zoomed}}"
+      bindchange="onSwipe"
+    >
+      <swiper-item wx:for="{{photos}}" wx:for-index="photoIndex" wx:key="_id">
+        <view
+          class="frame"
+          catchtap="onCharmTap"
+          catchlongpress="onFrameHold"
+          bindtouchstart="onCharmStart"
+          bindtouchend="onFrameEnd"
+          bindtouchcancel="onFrameEnd"
+        >
+          <video
+            wx:if="{{item.kind === 'video' && index === photoIndex && item.videoSrc}}"
+            id="trip-video"
+            class="live-video"
+            src="{{item.videoSrc}}"
+            poster="{{item.src}}"
+            autoplay
+            object-fit="contain"
+            controls
+            show-center-play-btn
+            show-fullscreen-btn
+            enable-progress-gesture="{{false}}"
+            bindended="onVideoEnd"
+            data-index="{{photoIndex}}"
+          />
+          <view
+            wx:elif="{{index === photoIndex && item.kind !== 'video' && !item.failed && item.src && !(liveOn && index === photoIndex)}}"
+            class="zoom-stage"
+            style="width: {{zoomWidth}}; height: {{zoomHeight}};"
+            catchtouchstart="onZoomStart"
+            catchtouchmove="onZoomMove"
+            catchtouchend="onZoomEnd"
+            catchtouchcancel="onZoomEnd"
+          >
+            <image
+              class="zoom-img"
+              src="{{item.src}}"
+              mode="aspectFit"
+              style="transform: translate3d({{panX}}px, {{panY}}px, 0) scale({{zoomScale}});"
+              data-index="{{photoIndex}}"
+              bindload="onImgLoad"
+              binderror="onImgError"
+              catchtap="onPhotoTap"
+              catchlongpress="onFrameHold"
+            />
+          </view>
+          <image
+            wx:elif="{{!item.failed && item.src && !(liveOn && index === photoIndex)}}"
+            src="{{item.src}}"
+            mode="aspectFit"
+            data-index="{{photoIndex}}"
+            bindload="onImgLoad"
+            binderror="onImgError"
+          />
+          <video
+            wx:if="{{liveOn && index === photoIndex && liveSrc}}"
+            id="live-video"
+            class="live-video"
+            src="{{liveSrc}}"
+            autoplay
+            muted
+            loop
+            object-fit="contain"
+            controls="{{false}}"
+            show-center-play-btn="{{false}}"
+            show-play-btn="{{false}}"
+            show-fullscreen-btn="{{false}}"
+            show-progress="{{false}}"
+            enable-progress-gesture="{{false}}"
+          />
+          <view wx:if="{{item.active && item.failed && item.kind !== 'video'}}" class="img-fail" data-index="{{photoIndex}}" catchtap="retry" catchlongpress="onCharmSwallow">没有加载出来
+点此重试</view>
+          <view class="live-tag" wx:if="{{item.kind === 'video'}}">视频</view>
+          <view class="live-tag" wx:elif="{{item.liveSrc && !(liveOn && index === photoIndex)}}">按住看实况</view>
+          <view
+            wx:if="{{item.caption}}"
+            class="on-cap"
+            style="left: {{item.capLeft || 16}}px; bottom: {{item.capBottom || 96}}px;"
+          >{{item.caption}}</view>
+        </view>
+      </swiper-item>
+    </swiper>
+    <view class="top">
+      <nav-bar title="{{navTitle}}" light back background="transparent" />
+    </view>
+    <view class="v-bottom">
+      <view class="trip-name" wx:if="{{single && trip}}">{{trip.title}}</view>
+      <view class="progress-label" wx:if="{{autoplay}}">每张停留 2 秒，然后滑到下一张</view>
+      <view class="dock {{autoplay || !canAutoplay ? 'three' : 'four'}}">
+        <block wx:if="{{autoplay}}">
+          <view catchtap="onPause" catchlongpress="onCharmSwallow">暂停</view>
+          <button open-type="share" catchtap="onCharmSwallow" catchlongpress="onCharmSwallow">分享这张</button>
+          <view catchtap="onSave" catchlongpress="onCharmSwallow">保存</view>
+        </block>
+        <block wx:elif="{{canAutoplay}}">
+          <view catchtap="onManage" catchlongpress="onCharmSwallow">管理</view>
+          <button open-type="share" catchtap="onCharmSwallow" catchlongpress="onCharmSwallow">分享这张</button>
+          <view catchtap="onSave" catchlongpress="onCharmSwallow">保存</view>
+          <view catchtap="onAutoplay" catchlongpress="onCharmSwallow">自动播放</view>
+        </block>
+        <block wx:else>
+          <view catchtap="onManage" catchlongpress="onCharmSwallow">管理</view>
+          <button open-type="share" catchtap="onCharmSwallow" catchlongpress="onCharmSwallow">分享这张</button>
+          <view catchtap="onSave" catchlongpress="onCharmSwallow">保存</view>
+        </block>
+      </view>
+      <view class="uploaded" wx:if="{{uploadedText}}">{{uploadedText}}</view>
+    </view>
+  </block>
+  <action-sheet show="{{sheet}}" actions="{{actions}}" bindpick="onSheetPick" bindcancel="onSheetCancel" />
+</view>
+<charm-layer show="{{splashOn}}" hearts="{{hearts}}" binddone="onSplashDone" />
+</view>

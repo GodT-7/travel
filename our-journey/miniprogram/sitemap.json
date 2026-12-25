@@ -1,0 +1,9 @@
+{
+  "desc": "私人回忆录，不参与索引",
+  "rules": [
+    {
+      "action": "disallow",
+      "page": "*"
+    }
+  ]
+}

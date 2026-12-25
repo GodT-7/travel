@@ -1,0 +1,78 @@
+.login {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+.mid {
+  margin-top: 80rpx;
+  text-align: center;
+}
+
+.avatar-btn {
+  width: 144rpx;
+  height: 144rpx;
+  margin: 0 auto;
+  padding: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #efe8dc;
+  line-height: 144rpx;
+}
+
+.avatar {
+  width: 144rpx;
+  height: 144rpx;
+}
+
+.avatar.ph {
+  color: #8a7d70;
+  font-size: calc(28rpx * var(--fs, 1));
+}
+
+.nick {
+  width: 420rpx;
+  height: 80rpx;
+  margin: 28rpx auto 0;
+  text-align: center;
+  font-size: calc(34rpx * var(--fs, 1));
+  font-weight: 650;
+}
+
+.nick-ph {
+  color: #8a7d70;
+  font-weight: 500;
+}
+
+.heart {
+  width: 128rpx;
+  height: 116rpx;
+}
+
+.name {
+  margin-top: 28rpx;
+  font-size: calc(80rpx * var(--fs, 1));
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.desc {
+  margin-top: 16rpx;
+  color: #6f6458;
+  font-size: calc(28rpx * var(--fs, 1));
+}
+
+.bottom {
+  margin-top: auto;
+  padding: 0 56rpx calc(48rpx + env(safe-area-inset-bottom));
+}
+
+.wx {
+  height: 92rpx;
+  border-radius: 20rpx;
+  background: #07c160;
+  color: #fff;
+  font-size: calc(32rpx * var(--fs, 1));
+  line-height: 92rpx;
+}

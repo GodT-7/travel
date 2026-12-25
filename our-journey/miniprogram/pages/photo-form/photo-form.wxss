@@ -1,0 +1,132 @@
+.intro {
+  margin: 8rpx 32rpx 0;
+  color: #6f6458;
+  font-size: calc(26rpx * var(--fs, 1));
+}
+
+.intro.after {
+  margin-top: 12rpx;
+}
+
+.photo {
+  position: relative;
+  height: 560rpx;
+  margin: 24rpx 32rpx 0;
+  border-radius: 24rpx;
+  overflow: hidden;
+  background: #efe8dc;
+}
+
+.photo image, .empty {
+  width: 100%;
+  height: 100%;
+}
+
+.empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #6f6458;
+  border: 1rpx dashed #c9b8a4;
+  box-sizing: border-box;
+}
+
+.rechoose {
+  margin: 28rpx 32rpx;
+  padding: 24rpx;
+  text-align: center;
+  border-radius: 24rpx;
+  border: 1rpx solid #e4dacb;
+  background: #fff;
+}
+
+.ghost {
+  color: #a89888;
+}
+
+.pick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+  margin: 24rpx 32rpx 0;
+}
+
+.thumb, .add {
+  position: relative;
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 16rpx;
+  overflow: hidden;
+  background: #efe8dc;
+}
+
+.thumb image,
+.hold {
+  width: 100%;
+  height: 100%;
+}
+
+.hold {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #8a7363;
+  font-size: calc(22rpx * var(--fs, 1));
+}
+
+.thumb.on {
+  box-shadow: 0 0 0 4rpx #a33b32;
+}
+
+.live-mini {
+  position: absolute;
+  left: 8rpx;
+  top: 8rpx;
+  z-index: 2;
+  padding: 0 8rpx;
+  border-radius: 999rpx;
+  background: rgba(20, 16, 12, 0.62);
+  color: #fff;
+  font-size: calc(18rpx * var(--fs, 1));
+  line-height: 1.6;
+}
+
+.shoot {
+  margin: 28rpx 32rpx 0;
+  height: 88rpx;
+  border-radius: 24rpx;
+  border: 1rpx solid #221c16;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: calc(30rpx * var(--fs, 1));
+}
+
+.shoot.disabled {
+  opacity: 0.55;
+}
+
+.add {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1rpx dashed #c9b8a4;
+  color: #6f6458;
+  font-size: calc(48rpx * var(--fs, 1));
+  box-sizing: border-box;
+}
+
+.x {
+  position: absolute;
+  right: 6rpx;
+  top: 6rpx;
+  width: 36rpx;
+  height: 36rpx;
+  border-radius: 50%;
+  background: rgba(34, 28, 22, 0.72);
+  color: #fff;
+  text-align: center;
+  line-height: 36rpx;
+  font-size: calc(24rpx * var(--fs, 1));
+}

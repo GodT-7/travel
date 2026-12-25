@@ -1,0 +1,31 @@
+.mask {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  z-index: 40;
+  background: rgba(20, 16, 12, 0.45);
+  display: flex;
+  align-items: flex-end;
+}
+
+.sheet {
+  width: 100%;
+  background: #f7f3ec;
+  border-radius: 32rpx 32rpx 0 0;
+  padding: 16rpx 0 calc(24rpx + env(safe-area-inset-bottom));
+}
+
+.item {
+  margin: 16rpx 24rpx;
+  padding: 28rpx;
+  background: #fff;
+  border-radius: 20rpx;
+  text-align: center;
+  font-size: calc(30rpx * var(--fs, 1));
+}
+
+.cancel {
+  color: #6f6458;
+}

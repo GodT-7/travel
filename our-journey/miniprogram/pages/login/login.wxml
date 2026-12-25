@@ -1,0 +1,35 @@
+<page-meta page-style="{{pageStyle}}" />
+<view
+  class="charm-root {{hasBg ? 'has-bg' : ''}}"
+  bindtap="onCharmTap"
+  bindtouchstart="onCharmStart"
+  bindlongpress="onCharmHold"
+  bindtouchend="onCharmEnd"
+  bindtouchcancel="onCharmEnd"
+>
+<view class="login" wx:if="{{ready}}">
+  <nav-bar title="" back="{{false}}" />
+  <view class="mid">
+    <button class="avatar-btn" open-type="chooseAvatar" bindchooseavatar="onChooseAvatar" data-no-heart="1" catchlongpress="onCharmSwallow">
+      <image wx:if="{{avatarUrl}}" class="avatar" src="{{avatarUrl}}" mode="aspectFill" />
+      <view wx:else class="avatar ph">头像</view>
+    </button>
+    <input
+      class="nick"
+      type="nickname"
+      value="{{nickDraft}}"
+      placeholder="微信昵称"
+      placeholder-class="nick-ph"
+      data-no-heart="1"
+      bindinput="onNickInput"
+    />
+    <image class="heart" src="/assets/heart.png" mode="aspectFit" />
+    <view class="name song">{{appName}}</view>
+    <view class="desc">{{subtitle}}</view>
+  </view>
+  <view class="bottom">
+    <button class="wx" catchtap="onLogin" catchlongpress="onCharmSwallow" disabled="{{loading}}">微信登录</button>
+  </view>
+</view>
+<charm-layer show="{{splashOn}}" hearts="{{hearts}}" binddone="onSplashDone" />
+</view>

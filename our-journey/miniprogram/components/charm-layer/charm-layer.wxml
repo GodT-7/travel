@@ -1,0 +1,37 @@
+<view class="splash" wx:if="{{show}}" catchtap="preventMove" catchlongpress="preventMove" catchtouchmove="preventMove">
+  <image wx:if="{{bg}}" class="splash-bg" src="{{bg}}" mode="aspectFill" binderror="onBgError" />
+  <view class="rise">
+    <text
+      wx:for="{{rises}}"
+      wx:key="id"
+      class="rise-heart"
+      style="left: {{item.left}}%; animation-delay: {{item.delay}}s; animation-duration: {{item.duration}}s; font-size: {{item.size}}rpx;"
+    >♥</text>
+  </view>
+  <view class="pop">
+    <image class="heart" src="/assets/heart.png" mode="aspectFit" />
+    <view class="words">
+      <view class="face">(♡˙︶˙♡)</view>
+      <view class="line">宝子 爱你</view>
+      <view class="tiny">♡　♡　♡</view>
+    </view>
+  </view>
+  <view class="sky">
+    <view
+      wx:for="{{sparks}}"
+      wx:key="id"
+      class="spark"
+      style="left: {{item.left}}%; top: {{item.top}}%; transform: rotate({{item.angle}}deg); animation-delay: {{item.delay}}s;"
+    >
+      <view class="dot {{item.kind}}" style="background: {{item.color}}; animation: {{item.anim}} 0.95s ease-out {{item.delay}}s both;"></view>
+    </view>
+  </view>
+</view>
+<view
+  wx:for="{{hearts}}"
+  wx:key="id"
+  class="bubble"
+  style="left: {{item.x}}px; top: {{item.y}}px;"
+>
+  <image src="/assets/heart.png" mode="aspectFit" />
+</view>

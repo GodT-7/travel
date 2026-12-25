@@ -1,0 +1,100 @@
+<page-meta page-style="{{pageStyle}}" />
+<view
+  class="charm-root {{hasBg ? 'has-bg' : ''}}"
+  bindtap="onCharmTap"
+  bindtouchstart="onCharmStart"
+  bindlongpress="onCharmHold"
+  bindtouchend="onCharmEnd"
+  bindtouchcancel="onCharmEnd"
+>
+<nav-bar title="{{mode === 'create' ? '新建旅程' : '编辑旅程'}}" />
+<view class="cover" data-no-heart="1" catchtap="onCoverTap" catchlongpress="onCharmSwallow">
+  <image wx:if="{{coverPreview}}" class="cover-img" src="{{coverPreview}}" mode="aspectFill" />
+  <view class="cover-empty" wx:else>
+    <view class="cover-name">设置封面</view>
+    <view>可以现在设，也可以以后再换</view>
+  </view>
+  <view class="replace" wx:if="{{coverPreview && mode === 'edit'}}">更换封面</view>
+</view>
+
+<view class="field-label">标题</view>
+<input
+  class="field {{title ? '' : 'ghost'}}"
+  maxlength="30"
+  placeholder="这段旅程叫什么"
+  placeholder-class="ghost"
+  value="{{title}}"
+  data-no-heart="1"
+  bindinput="onTitle"
+/>
+
+<view class="field-label">时间</view>
+<view class="row2">
+  <picker mode="date" value="{{startDate || today}}" bindchange="onStart">
+    <view class="field {{startDate ? '' : 'ghost'}}">{{startText || '开始日期'}}</view>
+  </picker>
+  <picker mode="date" value="{{endDate || today}}" bindchange="onEnd">
+    <view class="field {{endDate ? '' : 'ghost'}}">{{endText || '结束日期'}}</view>
+  </picker>
+</view>
+
+<view class="field-label">地点</view>
+<input
+  class="field {{location ? '' : 'ghost'}}"
+  maxlength="40"
+  placeholder="城市，或一个地方"
+  placeholder-class="ghost"
+  value="{{location}}"
+  data-no-heart="1"
+  bindinput="onLocation"
+/>
+
+<view class="field-label" wx:if="{{mode === 'create'}}">分类</view>
+<picker
+  wx:if="{{mode === 'create'}}"
+  mode="selector"
+  range="{{categoryNames}}"
+  value="{{categoryIndex}}"
+  bindchange="onPickCategory"
+>
+  <view class="field cat-field" data-no-heart="1">
+    <view class="cat-dot" style="background: {{categoryColor}};"></view>
+    <text>{{categoryName}}</text>
+  </view>
+</picker>
+
+<view class="field-label">标题下面想说的话</view>
+<textarea
+  class="field area {{story ? '' : 'ghost'}}"
+  placeholder="可以不写。写了会出现在正文标题的下面，不会出现在封面那 2 秒里。"
+  placeholder-class="ghost"
+  value="{{story}}"
+  data-no-heart="1"
+  auto-height
+  bindinput="onStory"
+/>
+
+<view class="batch" wx:if="{{mode === 'create'}}">
+  <view class="batch-title">批量上传</view>
+  <view class="read-wait" wx:if="{{picking}}">
+    <view class="read-spin"></view>
+    <text>正在向微信读取原图。只在 iCloud 的照片会先下载，请稍等。</text>
+  </view>
+  <view class="batch-hint">相册每次最多选 20 张照片或视频。选完就先列出这 20 张，小图随后补上。这里上传的内容默认没有简介。</view>
+  <view class="pick">
+    <view class="thumb" wx:for="{{drafts}}" wx:key="path">
+      <image wx:if="{{item.posterPath}}" src="{{item.posterPath}}" mode="aspectFill" />
+      <view wx:elif="{{item.kind === 'video'}}" class="hold">视频</view>
+      <view wx:else class="hold">已选</view>
+      <view class="x" data-index="{{index}}" catchtap="removeDraft" catchlongpress="onCharmSwallow">×</view>
+    </view>
+    <view class="add" data-no-heart="1" catchtap="addDrafts" catchlongpress="onCharmSwallow">＋</view>
+  </view>
+</view>
+
+<view class="solid-btn {{saving ? 'disabled' : ''}}" catchtap="save" catchlongpress="onCharmSwallow">{{mode === 'create' ? '完成' : '保存'}}</view>
+<view class="danger" wx:if="{{mode === 'edit'}}" catchtap="removeTrip" catchlongpress="onCharmSwallow">删除这段旅程</view>
+<view class="pad"></view>
+<action-sheet show="{{sheet}}" actions="{{actions}}" bindpick="onSheetPick" bindcancel="onSheetCancel" />
+<charm-layer show="{{splashOn}}" hearts="{{hearts}}" binddone="onSplashDone" />
+</view>

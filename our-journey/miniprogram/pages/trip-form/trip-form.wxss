@@ -1,0 +1,138 @@
+picker {
+  display: block;
+}
+
+.cover {
+  position: relative;
+  height: 336rpx;
+  margin: 8rpx 32rpx 8rpx;
+  border-radius: 28rpx;
+  overflow: hidden;
+  background: #f3ece2;
+  border: 1rpx dashed #c9b8a4;
+}
+
+.cover-img, .cover-empty {
+  width: 100%;
+  height: 100%;
+}
+
+.cover-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #6f6458;
+  font-size: calc(24rpx * var(--fs, 1));
+}
+
+.cover-name {
+  color: #221c16;
+  font-size: calc(30rpx * var(--fs, 1));
+  font-weight: 650;
+}
+
+.replace {
+  position: absolute;
+  right: 24rpx;
+  bottom: 24rpx;
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: 999rpx;
+  padding: 8rpx 20rpx;
+  font-size: calc(24rpx * var(--fs, 1));
+}
+
+.ghost {
+  color: #a89888;
+}
+
+.cat-field {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.cat-dot {
+  width: 22rpx;
+  height: 22rpx;
+  border-radius: 50%;
+  flex: none;
+}
+
+.batch {
+  margin: 32rpx 32rpx 0;
+  padding: 24rpx;
+  border: 1rpx dashed #c9b8a4;
+  border-radius: 28rpx;
+  background: #f3ece2;
+}
+
+.batch-title {
+  font-size: calc(30rpx * var(--fs, 1));
+  font-weight: 650;
+}
+
+.batch-hint {
+  margin-top: 4rpx;
+  color: #6f6458;
+  font-size: calc(24rpx * var(--fs, 1));
+}
+
+.pick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20rpx;
+  margin-top: 20rpx;
+}
+
+.thumb, .add {
+  width: 144rpx;
+  height: 144rpx;
+  border-radius: 16rpx;
+  position: relative;
+  overflow: hidden;
+  background: #efe8dc;
+}
+
+.thumb image,
+.hold {
+  width: 100%;
+  height: 100%;
+}
+
+.hold {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #8a7363;
+  font-size: calc(22rpx * var(--fs, 1));
+}
+
+.add {
+  border: 1rpx dashed #c9b8a4;
+  background: #fff;
+  color: #6f6458;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: calc(56rpx * var(--fs, 1));
+}
+
+.x {
+  position: absolute;
+  right: 8rpx;
+  top: 8rpx;
+  width: 32rpx;
+  height: 32rpx;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  font-size: calc(22rpx * var(--fs, 1));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pad {
+  height: 48rpx;
+}

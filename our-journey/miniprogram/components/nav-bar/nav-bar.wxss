@@ -1,0 +1,33 @@
+.nav {
+  color: #221c16;
+}
+
+.nav.light {
+  color: #fff;
+}
+
+.row {
+  height: 44px;
+  display: grid;
+  grid-template-columns: 64px 1fr 96px;
+  align-items: center;
+}
+
+.back {
+  padding-left: 24rpx;
+  font-size: calc(40rpx * var(--fs, 1));
+  line-height: 44px;
+}
+
+.title {
+  text-align: center;
+  font-size: calc(32rpx * var(--fs, 1));
+  font-weight: 650;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.capsule-space {
+  height: 44px;
+}

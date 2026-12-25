@@ -1,0 +1,98 @@
+page {
+  background-color: #1a1612;
+}
+
+.screen {
+  position: relative;
+  min-height: 100vh;
+  background-color: #1a1612;
+  color: #fff;
+  overflow: hidden;
+}
+
+.charm-root.has-bg .screen {
+  background-color: transparent;
+  background-image: none;
+}
+
+.bg {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.fallback {
+  background: #1a1612;
+}
+
+.timer {
+  position: fixed;
+  left: 0;
+  right: 0;
+  height: 6rpx;
+  background: rgba(255, 255, 255, 0.28);
+  z-index: 30;
+}
+
+.timer-bar {
+  height: 100%;
+  width: 0;
+  background: #fff;
+}
+
+.timer-bar.run {
+  animation: timer-fill 2s linear forwards;
+}
+
+@keyframes timer-fill {
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+.skip {
+  position: relative;
+  z-index: 2;
+  margin-left: 32rpx;
+  display: inline-block;
+  color: #fff;
+  font-size: calc(24rpx * var(--fs, 1));
+  border: 1rpx solid rgba(255, 255, 255, 0.5);
+  border-radius: 999rpx;
+  padding: 8rpx 20rpx;
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.bottom {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  padding: 96rpx 44rpx calc(56rpx + env(safe-area-inset-bottom));
+  background: linear-gradient(transparent, rgba(12, 10, 8, 0.82));
+}
+
+.name {
+  font-size: calc(72rpx * var(--fs, 1));
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.meta {
+  margin-top: 8rpx;
+  font-size: calc(28rpx * var(--fs, 1));
+}
+
+.miss {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 42%;
+  z-index: 3;
+  text-align: center;
+  white-space: pre-line;
+}

@@ -1,0 +1,186 @@
+.splash {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #f7f3ec;
+}
+
+.splash-bg {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+.rise {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.rise-heart {
+  position: absolute;
+  bottom: -6%;
+  color: #d62828;
+  line-height: 1;
+  opacity: 0;
+  animation-name: rise-up;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+
+.pop {
+  position: relative;
+  z-index: 2;
+  width: 420rpx;
+  height: 400rpx;
+  animation: pop-in 0.7s cubic-bezier(.2, 1.4, .4, 1) both, pop-out 0.35s ease 1.9s forwards;
+}
+
+.heart {
+  display: block;
+  width: 400rpx;
+  height: 380rpx;
+  margin: 10rpx auto 0;
+}
+
+.words {
+  position: absolute;
+  left: 108rpx;
+  right: 108rpx;
+  top: 42%;
+  transform: translateY(-50%);
+  text-align: center;
+  color: #a33b32;
+}
+
+.face {
+  font-size: 28rpx;
+  line-height: 1.15;
+}
+
+.line {
+  margin-top: 6rpx;
+  font-size: 34rpx;
+  letter-spacing: 0.14em;
+  line-height: 1.2;
+  font-family: "Songti SC", "STSong", "SimSun", serif;
+}
+
+.tiny {
+  margin-top: 4rpx;
+  font-size: 22rpx;
+  letter-spacing: 0.16em;
+  line-height: 1.2;
+}
+
+.sky {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.spark {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+.dot {
+  width: 20rpx;
+  height: 20rpx;
+  margin-left: -10rpx;
+  margin-top: -10rpx;
+  border-radius: 50%;
+  box-shadow: 0 0 18rpx rgba(226, 59, 59, 0.85);
+  opacity: 0;
+}
+
+.dot.far {
+  width: 14rpx;
+  height: 72rpx;
+  margin-left: -7rpx;
+  border-radius: 12rpx;
+}
+
+.dot.core {
+  width: 36rpx;
+  height: 36rpx;
+  margin-left: -18rpx;
+  margin-top: -18rpx;
+  box-shadow: 0 0 28rpx rgba(255, 196, 92, 0.95);
+}
+
+.bubble {
+  position: fixed;
+  z-index: 70;
+  width: 44px;
+  height: 40px;
+  margin-left: -22px;
+  margin-top: -36px;
+  pointer-events: none;
+  animation: float-heart 0.9s ease-out forwards;
+}
+
+.bubble image {
+  width: 100%;
+  height: 100%;
+}
+
+@keyframes pop-in {
+  0% { transform: scale(0.2); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes pop-out {
+  0% { opacity: 1; }
+  100% { opacity: 0; transform: scale(1.04); }
+}
+
+@keyframes rise-up {
+  0% { transform: translateY(0) scale(0.7); opacity: 0; }
+  12% { opacity: 1; }
+  100% { transform: translateY(-112vh) scale(1); opacity: 0; }
+}
+
+@keyframes shoot {
+  0% { transform: translateY(0) scale(0.4); opacity: 0; }
+  14% { opacity: 1; transform: translateY(-24rpx) scale(1.25); }
+  100% { transform: translateY(-200rpx) scale(0.35); opacity: 0; }
+}
+
+@keyframes shoot-far {
+  0% { transform: translateY(0) scale(0.45); opacity: 0; }
+  14% { opacity: 1; }
+  100% { transform: translateY(-320rpx) scale(0.3); opacity: 0; }
+}
+
+@keyframes burst-core {
+  0% { transform: scale(0.2); opacity: 0; }
+  18% { transform: scale(1.8); opacity: 1; }
+  100% { transform: scale(0.4); opacity: 0; }
+}
+
+@keyframes float-heart {
+  0% { transform: translateY(0) scale(0.35); opacity: 0; }
+  18% { opacity: 1; transform: translateY(-6px) scale(1); }
+  100% { opacity: 0; transform: translateY(-78px) scale(1.08); }
+}

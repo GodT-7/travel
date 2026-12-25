@@ -1,0 +1,1727 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>旅游回忆录小程序 · 需求文档</title>
+<style>
+  :root {
+    --paper: #f4efe6;
+    --sheet: #fbf8f2;
+    --ink: #221c16;
+    --muted: #6f6458;
+    --line: #e4dacb;
+    --seal: #a33b32;
+    --seal-deep: #7d2d26;
+    --moss: #3d6a56;
+    --warn: #8a4b12;
+    --card: #fffdf9;
+    --phone: #161412;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    color: var(--ink);
+    background:
+      radial-gradient(circle at 12% -8%, #f7f1e6 0, transparent 42%),
+      var(--paper);
+    font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+    font-size: 16px;
+    line-height: 1.75;
+  }
+  a { color: var(--seal-deep); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  ::selection { background: #f0d2c6; }
+  .layout {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 28px;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 28px 22px 80px;
+  }
+  .toc {
+    position: sticky;
+    top: 16px;
+    align-self: start;
+    max-height: calc(100vh - 32px);
+    overflow: auto;
+    padding: 14px 12px 16px;
+    background: rgba(251, 248, 242, .9);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+  }
+  .toc p { margin: 0 0 8px; font-size: 12px; letter-spacing: .12em; color: var(--muted); }
+  .toc a {
+    display: block;
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 13px;
+    line-height: 1.45;
+    padding: 5px 8px;
+    border-radius: 8px;
+  }
+  .toc a:hover { background: #f3e7dc; }
+  .toc .sub { padding-left: 16px; color: var(--muted); }
+  main { min-width: 0; }
+  .hero {
+    padding: 8px 0 18px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 22px;
+  }
+  .seal-row { display: flex; align-items: center; gap: 14px; }
+  .seal {
+    width: 54px; height: 54px; flex: none;
+    display: grid; place-items: center;
+    border: 2px solid var(--seal);
+    color: var(--seal);
+    border-radius: 8px;
+    font-family: "Songti SC", "STSong", "SimSun", serif;
+    font-size: 28px;
+    transform: rotate(-8deg);
+    background: rgba(163, 59, 50, .04);
+  }
+  h1 {
+    font-family: "Songti SC", "STSong", "SimSun", serif;
+    font-size: 36px;
+    font-weight: 600;
+    line-height: 1.25;
+    margin: 0;
+  }
+  .hero .sub { margin: 8px 0 0; color: var(--muted); }
+  h2 {
+    font-family: "Songti SC", "STSong", "SimSun", serif;
+    font-size: 28px;
+    font-weight: 600;
+    line-height: 1.3;
+    margin: 0 0 12px;
+  }
+  h3 { font-size: 16px; margin: 18px 0 6px; }
+  p { margin: 0 0 10px; }
+  ul, ol { margin: 0 0 10px; padding-left: 1.2em; }
+  li + li { margin-top: 4px; }
+  .lead { font-size: 17px; }
+  table { width: 100%; border-collapse: collapse; background: var(--card); border-radius: 12px; overflow: hidden; }
+  th, td { border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; padding: 10px 12px; font-size: 14px; }
+  th { background: #f6f0e6; font-weight: 600; }
+  .note, .ask, .risk {
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin: 12px 0;
+  }
+  .note { background: #f6f1e8; color: var(--muted); }
+  .ask { background: #eef4ef; color: #234237; }
+  .risk { background: #f8efe6; border-left: 3px solid var(--seal); }
+  .section { margin: 34px 0; }
+  .figure {
+    background: var(--sheet);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 22px;
+    margin: 22px 0;
+  }
+  .kicker {
+    display: inline-block;
+    color: var(--seal);
+    letter-spacing: .08em;
+    font-size: 13px;
+    margin-bottom: 4px;
+  }
+  .figure-grid {
+    display: grid;
+    grid-template-columns: 392px minmax(0, 1fr);
+    gap: 26px;
+    align-items: start;
+  }
+  .stage { display: flex; flex-direction: column; gap: 18px; }
+  .stage-cap { margin: 8px 0 0; text-align: center; color: var(--muted); font-size: 13px; }
+  .phone {
+    width: 360px;
+    background: var(--phone);
+    border-radius: 36px;
+    padding: 10px;
+    box-shadow: 0 22px 48px rgba(48, 34, 22, .16);
+  }
+  .screen {
+    position: relative;
+    background: #f7f3ec;
+    border-radius: 28px;
+    overflow: hidden;
+    min-height: 640px;
+  }
+  .screen.auto { min-height: 0; }
+  .status, .nav, .timer { position: relative; z-index: 5; }
+  .status {
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 16px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .status .right { display: flex; gap: 6px; align-items: center; font-weight: 500; }
+  .battery { width: 18px; height: 9px; border: 1px solid #221c16; border-radius: 2px; position: relative; }
+  .battery:after { content: ""; position: absolute; right: -3px; top: 2px; width: 2px; height: 4px; background: #221c16; border-radius: 0 1px 1px 0; }
+  .battery i { display: block; height: 100%; width: 70%; background: #221c16; }
+  .nav {
+    height: 44px;
+    display: grid;
+    grid-template-columns: 64px 1fr 92px;
+    align-items: center;
+  }
+  .nav .back { padding-left: 12px; font-size: 20px; line-height: 1; }
+  .nav .title { text-align: center; font-size: 16px; font-weight: 650; }
+  .capsule {
+    justify-self: end;
+    margin-right: 8px;
+    width: 84px;
+    height: 30px;
+    border: 1px solid rgba(0,0,0,.16);
+    background: rgba(255,255,255,.55);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+    position: relative;
+  }
+  .capsule:before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 6px;
+    bottom: 6px;
+    width: 1px;
+    background: rgba(0,0,0,.12);
+  }
+  .dots { letter-spacing: 1px; font-size: 14px; font-weight: 700; width: 42px; text-align: center; }
+  .ring { width: 14px; height: 14px; border: 2px solid #221c16; border-radius: 50%; margin-right: 6px; }
+  .light .status, .light .nav, .light .capsule, .light .dots { color: #fff; }
+  .light .battery, .viewer .battery { border-color: #fff; background: transparent; }
+  .light .battery:after, .viewer .battery:after { background: #fff; border: 0; }
+  .light .battery i, .viewer .battery i { background: #fff; }
+  .light .capsule { border-color: rgba(255,255,255,.45); background: rgba(0,0,0,.18); }
+  .light .capsule:before { background: rgba(255,255,255,.35); }
+  .light .ring, .viewer .ring { border-color: #fff; }
+  .viewer .capsule { border-color: rgba(255,255,255,.45); background: rgba(0,0,0,.25); }
+  .viewer .capsule:before { background: rgba(255,255,255,.35); }
+  .fab-space { height: 64px; }
+
+  .scene { position: absolute; inset: 0; }
+  .s-kyoto {
+    background:
+      radial-gradient(circle at 74% 20%, rgba(255,247,226,.95) 0 13px, rgba(255,247,226,0) 15px),
+      linear-gradient(180deg, #1d2c44 0%, #4e688d 46%, #d5c3aa 78%, #8d7a64 100%);
+  }
+  .s-kyoto:before {
+    content: "";
+    position: absolute; inset: 0;
+    background-image: radial-gradient(rgba(255,255,255,.92) 1.1px, transparent 1.2px);
+    background-size: 18px 22px;
+    opacity: .75;
+  }
+  .s-kyoto:after {
+    content: "";
+    position: absolute; left: 0; right: 0; bottom: 0; height: 34%;
+    background: #1a1612;
+    clip-path: polygon(0 62%, 12% 62%, 18% 28%, 24% 62%, 40% 48%, 58% 70%, 70% 36%, 78% 66%, 100% 52%, 100% 100%, 0 100%);
+  }
+  .s-dali {
+    background: linear-gradient(180deg, #f2c7a4 0%, #9ec4d4 42%, #4d8f9c 43%, #2f6f7c 100%);
+  }
+  .s-dali:before {
+    content: "";
+    position: absolute; left: -10%; right: -10%; top: 28%; height: 22%;
+    background: #8d6a62;
+    clip-path: polygon(0 80%, 18% 40%, 34% 70%, 52% 22%, 74% 64%, 100% 30%, 100% 100%, 0 100%);
+  }
+  .s-dali:after {
+    content: "";
+    position: absolute; left: 8%; right: 8%; top: 58%; height: 10px;
+    background: rgba(255,255,255,.45);
+    border-radius: 10px;
+    transform: skewX(-18deg);
+  }
+  .s-river {
+    background: linear-gradient(180deg, #d9e4ea 0%, #8aa4b0 38%, #d8c3a4 39%, #c2ad8e 100%);
+  }
+  .s-river:after {
+    content: "";
+    position: absolute; left: 0; right: 0; top: 42%; height: 18%;
+    background: linear-gradient(#6f92a0, #8fb3bf);
+  }
+  .s-temple {
+    background: linear-gradient(180deg, #efe6d4 0%, #d7c3a4 55%, #b9a48a 100%);
+  }
+  .s-temple:before {
+    content: "";
+    position: absolute; left: 50%; bottom: 18%; width: 70px; height: 120px;
+    transform: translateX(-50%);
+    background: #8e2f2a;
+    clip-path: polygon(50% 0, 100% 28%, 82% 28%, 82% 100%, 18% 100%, 18% 28%, 0 28%);
+  }
+  .s-temple:after {
+    content: "";
+    position: absolute; left: 0; right: 0; bottom: 0; height: 22%;
+    background: repeating-linear-gradient(#cfc0a8, #cfc0a8 10px, #b7a790 11px, #b7a790 16px);
+  }
+  .s-night {
+    background: radial-gradient(circle at 30% 30%, #3d4d70 0, #141821 62%);
+  }
+  .s-night:before {
+    content: "";
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(circle at 22% 62%, #e7a15a 0 5px, transparent 6px),
+      radial-gradient(circle at 48% 70%, #e7a15a 0 4px, transparent 5px),
+      radial-gradient(circle at 70% 58%, #f2c48a 0 6px, transparent 7px);
+  }
+  .s-night:after {
+    content: "";
+    position: absolute; left: 0; right: 0; bottom: 0; height: 28%;
+    background: #0e1014;
+  }
+
+  .login {
+    min-height: 640px;
+    display: flex;
+    flex-direction: column;
+    padding: 18px 28px 36px;
+  }
+  .login .mid { margin-top: 86px; text-align: center; }
+  .login h2 { font-size: 40px; margin: 14px 0 0; }
+  .login .desc { color: var(--muted); margin-top: 8px; }
+  .heart { width: 64px; height: 58px; margin: 0 auto; color: #f27aa0; }
+  .heart svg { display: block; width: 100%; height: 100%; overflow: visible; }
+  .batch {
+    margin: 16px 16px 0;
+    padding: 12px;
+    border: 1px dashed #c9b8a4;
+    border-radius: 14px;
+    background: #f3ece2;
+  }
+  .batch b { display: block; font-size: 15px; }
+  .batch .hint { display: block; margin-top: 2px; color: var(--muted); font-size: 12px; }
+  .batch .pick { margin: 10px 0 0; }
+  .add-thumb {
+    width: 72px; height: 72px; border-radius: 8px; flex: none;
+    border: 1px dashed #c9b8a4; background: white;
+    display: grid; place-items: center; color: var(--muted); font-size: 28px;
+  }
+  .wx {
+    margin-top: auto;
+    height: 46px;
+    border: 0;
+    border-radius: 10px;
+    background: #07c160;
+    color: white;
+    font-size: 16px;
+    font-family: inherit;
+  }
+  .fine { text-align: center; color: var(--muted); font-size: 12px; margin: 10px 0 0; }
+
+  .pad { padding: 8px 16px 20px; }
+  .intro-line { color: var(--muted); font-size: 13px; margin: 2px 16px 12px; }
+  .intro-row { display: flex; align-items: center; justify-content: space-between; margin: 2px 16px 12px; }
+  .intro-row .intro-line { margin: 0; }
+  .layout-chip {
+    border: 1px solid var(--seal);
+    color: var(--seal);
+    border-radius: 999px;
+    padding: 2px 10px;
+    font-size: 12px;
+    line-height: 1.5;
+  }
+  .tools { display: inline-flex; align-items: center; gap: 6px; }
+  .caret-btn {
+    width: 22px; height: 22px; border: 1px solid var(--seal); border-radius: 999px;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .caret-btn i {
+    width: 0; height: 0;
+    border-left: 4px solid transparent;
+    border-right: 4px solid transparent;
+    border-top: 5px solid var(--seal);
+  }
+  .flag {
+    position: absolute; z-index: 1; right: 12px; top: 12px;
+    background: rgba(255,255,255,.92);
+    border-radius: 999px;
+    padding: 2px 8px;
+    font-size: 12px;
+    color: #3d6a56;
+  }
+  .flag.wait { color: var(--seal); }
+  .cat-dot {
+    position: absolute; z-index: 2; right: 14px; bottom: 14px;
+    width: 10px; height: 10px; border-radius: 50%;
+    box-shadow: 0 0 0 2px rgba(255,255,255,.9);
+  }
+  .cat-dot.red { background: #c23b32; }
+  .cat-dot.yellow { background: #e2b43a; }
+  .dock4 { display: grid; grid-template-columns: repeat(4, 1fr); }
+  .layout-row { display: flex; gap: 18px; flex-wrap: wrap; align-items: flex-start; }
+  .phone.slim { width: 250px; }
+  .phone.slim .screen { min-height: 460px; border-radius: 22px; }
+  .sq-row { display: flex; gap: 8px; margin: 0 12px 8px; }
+  .sq {
+    position: relative;
+    width: calc(50% - 4px);
+    height: 108px;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .sq h3 { position: absolute; left: 8px; right: 8px; bottom: 8px; margin: 0; color: #fff; font-size: 14px; text-shadow: 0 1px 4px rgba(0,0,0,.45); }
+  .row-card {
+    display: flex;
+    gap: 8px;
+    margin: 0 12px 8px;
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    min-height: 72px;
+  }
+  .row-thumb { position: relative; width: 72px; flex: none; }
+  .row-card .txt { padding: 10px 8px 0; }
+  .row-card .txt b { display: block; font-size: 14px; }
+  .row-card .txt p { margin: 2px 0 0; font-size: 11px; color: var(--muted); }
+  .year { margin: 8px 16px 8px; font-size: 13px; color: var(--muted); letter-spacing: .08em; }
+  .poster {
+    position: relative;
+    height: 214px;
+    margin: 0 16px 14px;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 8px 18px rgba(40, 30, 20, .08);
+  }
+  .count {
+    position: absolute; z-index: 1; left: 12px; top: 12px;
+    background: rgba(255,255,255,.88);
+    border-radius: 999px;
+    padding: 2px 8px;
+    font-size: 12px;
+  }
+  .scrim {
+    position: absolute; z-index: 1; left: 0; right: 0; bottom: 0;
+    padding: 36px 14px 12px;
+    color: white;
+    background: linear-gradient(transparent, rgba(18,14,10,.78));
+  }
+  .scrim h3 { margin: 0; font-family: "Songti SC", "STSong", "SimSun", serif; font-size: 26px; font-weight: 600; }
+  .scrim p { margin: 2px 0 0; font-size: 12px; opacity: .92; }
+  .tabs {
+    height: 58px;
+    border-top: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: #fffdf9;
+  }
+  .tabs div { display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 11px; color: #8a7d70; gap: 2px; }
+  .tabs .on { color: var(--seal); font-weight: 650; }
+  .tabs svg { width: 18px; height: 18px; }
+  .fab {
+    position: absolute; right: 18px; bottom: 74px; z-index: 2;
+    background: var(--seal); color: white; border-radius: 999px;
+    padding: 10px 14px; font-size: 14px;
+    box-shadow: 0 8px 16px rgba(163, 59, 50, .28);
+  }
+  .empty {
+    min-height: 520px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; padding: 24px;
+  }
+  .empty h3 { font-family: "Songti SC", "STSong", "SimSun", serif; font-size: 28px; margin: 0 0 8px; }
+  .empty p { color: var(--muted); margin: 0 0 18px; }
+  .ghost-btn, .solid-btn {
+    display: block; text-align: center; border-radius: 12px; padding: 12px 14px; margin: 16px;
+  }
+  .ghost-btn { border: 1px solid var(--seal); color: var(--seal); }
+  .slider-fake { margin: 8px 16px 4px; height: 6px; border-radius: 99px; background: #e4dacb; position: relative; }
+  .slider-fake i { position: absolute; left: 28%; top: -5px; width: 16px; height: 16px; border-radius: 50%; background: var(--seal); }
+  .solid-btn { background: var(--ink); color: white; }
+  .text-danger { display: block; text-align: center; color: var(--seal); padding: 4px 16px 18px; font-size: 14px; }
+
+  .cover-slot {
+    height: 148px; margin: 4px 16px 8px; border-radius: 14px;
+    border: 1px dashed #c9b8a4; background: #f3ece2;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    color: var(--muted); gap: 4px;
+  }
+  .cover-slot b { color: var(--ink); font-weight: 650; }
+  .field-label { margin: 12px 16px 6px; font-size: 13px; color: var(--muted); }
+  .field {
+    margin: 0 16px; background: white; border-radius: 10px;
+    min-height: 42px; padding: 10px 12px; border: 1px solid var(--line);
+  }
+  .field.ghost { color: #a89888; }
+  .field.area { min-height: 88px; }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0 16px; }
+  .row2 .field { margin: 0; }
+
+  .timer { height: 3px; background: rgba(255,255,255,.28); }
+  .timer i { display: block; height: 100%; width: 0; background: white; }
+  .cover-copy {
+    position: absolute; left: 0; right: 0; bottom: 0; z-index: 1;
+    padding: 48px 22px 28px; color: white;
+    background: linear-gradient(transparent, rgba(12,10,8,.82));
+  }
+  .cover-copy h3 { margin: 0; font-family: "Songti SC", "STSong", "SimSun", serif; font-size: 36px; }
+  .cover-copy .meta { margin: 6px 0 0; font-size: 14px; }
+  .skip {
+    position: absolute; z-index: 1; left: 16px; top: 86px;
+    color: white; font-size: 12px; border: 1px solid rgba(255,255,255,.5);
+    border-radius: 999px; padding: 4px 10px; background: rgba(0,0,0,.2);
+  }
+
+  .article { padding: 6px 20px 12px; }
+  .article h3 {
+    font-family: "Songti SC", "STSong", "SimSun", serif;
+    font-size: 32px; margin: 8px 0;
+  }
+  .story { font-size: 15px; line-height: 1.85; margin: 0 0 14px; }
+  .when, .where { margin: 0; }
+  .where { color: var(--muted); margin-bottom: 8px; display: flex; justify-content: space-between; align-items: baseline; }
+  .edit-link { color: var(--seal); font-style: normal; }
+  .photo { position: relative; height: 230px; border-radius: 12px; overflow: hidden; margin: 14px 16px 0; }
+  .oncap {
+    position: absolute; left: 10px; bottom: 10px; max-width: calc(100% - 20px);
+    padding: 4px 8px; border-radius: 6px; background: rgba(20,16,12,.55);
+    color: #fff; font-size: 12px; line-height: 1.35;
+  }
+  .mini-grid { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 16px 0; }
+  .mini-grid .sq { width: calc(50% - 4px); height: 96px; margin: 0; }
+  .drag-tray { display: flex; gap: 8px; margin: 14px 16px 8px; }
+  .drag-tray span { flex: 1; text-align: center; padding: 12px 0; border-radius: 10px; background: #fff; border: 1px solid var(--line); font-size: 14px; }
+  .drag-tray .on { background: var(--seal); color: #fff; border-color: var(--seal); }
+  .dock {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 4px; padding: 8px 8px 14px;
+    border-top: 1px solid var(--line); background: rgba(255,253,249,.96);
+  }
+  .dock span, .dock3 span { text-align: center; font-size: 12px; line-height: 1.35; padding: 6px 0; }
+  .viewer { background: #0e0e0c; min-height: 680px; color: white; }
+  .viewer .photo-full { position: absolute; inset: 76px 0 92px; }
+  .v-bottom {
+    position: absolute; left: 0; right: 0; bottom: 0; z-index: 1;
+    padding: 28px 16px 26px;
+    background: linear-gradient(transparent, rgba(0,0,0,.78));
+  }
+  .v-bottom .stamp {
+    position: absolute; right: 14px; bottom: 6px;
+    font-size: 11px; line-height: 1.2; color: rgba(255,255,255,.92);
+    text-shadow: 0 1px 3px rgba(0,0,0,.75);
+  }
+  .v-bottom .trip-name { opacity: .75; font-size: 12px; margin: 0; }
+  .v-bottom .capline { margin: 4px 0 10px; font-size: 15px; }
+  .dock3 { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .dock2 { display: grid; grid-template-columns: 1fr 1fr; }
+  .progress-label { font-size: 12px; opacity: .8; margin: 0 0 8px; }
+
+  .pick { display: flex; gap: 10px; margin: 0 16px 12px; }
+  .thumb { width: 72px; height: 72px; border-radius: 8px; position: relative; overflow: hidden; flex: none; }
+  .x {
+    position: absolute; right: 4px; top: 4px; width: 16px; height: 16px;
+    border-radius: 50%; background: rgba(0,0,0,.55); color: white;
+    font-size: 11px; display: grid; place-items: center;
+  }
+  .upload-row { display: grid; grid-template-columns: 64px 1fr; gap: 10px; margin: 0 16px 12px; align-items: center; }
+  .upload-row .thumb { width: 64px; height: 64px; }
+  .chat { background: #ededed; min-height: 640px; }
+  .msg { display: flex; gap: 8px; padding: 16px; align-items: flex-start; }
+  .ava {
+    width: 36px; height: 36px; border-radius: 6px; background: #a33b32; color: white;
+    display: grid; place-items: center; flex: none; font-size: 13px;
+  }
+  .mp {
+    width: 230px; background: white; border-radius: 8px; overflow: hidden; padding: 10px 10px 8px;
+  }
+  .mp-head { display: flex; align-items: center; gap: 6px; color: #888; font-size: 12px; }
+  .mp-dot { width: 14px; height: 14px; border-radius: 4px; background: var(--seal); color: white; font-size: 10px; display: grid; place-items: center; }
+  .mp-title { margin: 6px 0; font-size: 15px; font-weight: 650; }
+  .mp-img { position: relative; height: 148px; border-radius: 4px; overflow: hidden; }
+  .me-head { display: flex; gap: 12px; align-items: center; padding: 18px 16px; }
+  .big-ava { width: 58px; height: 58px; border-radius: 50%; background: #3d6a56; color: white; display: grid; place-items: center; font-size: 22px; }
+  .me-head b { display: block; font-size: 18px; }
+  .vow { margin: 18px 22px 0; text-align: center; }
+  .vow .face { color: var(--seal); font-size: 18px; letter-spacing: .04em; }
+  .vow .line { margin-top: 4px; font-family: "Songti SC", "STSong", "SimSun", serif; font-size: 15px; line-height: 1.6; }
+  .vow .hearts { margin-top: 2px; color: var(--seal); letter-spacing: .35em; font-size: 14px; }
+  .me-head span, .stat span { color: var(--muted); font-size: 13px; }
+  .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0 16px; }
+  .stat { background: white; border-radius: 12px; padding: 12px; border: 1px solid var(--line); }
+  .stat b { display: block; font-family: "Songti SC", "STSong", "SimSun", serif; font-size: 26px; }
+  .card {
+    margin: 12px 16px; background: white; border: 1px solid var(--line); border-radius: 12px; padding: 12px;
+    font-size: 14px;
+  }
+  .sheet-mask { position: absolute; inset: 0; background: rgba(20,16,12,.45); display: flex; align-items: flex-end; }
+  .sheet { width: 100%; background: #f7f3ec; border-radius: 16px 16px 0 0; padding: 8px 0 18px; }
+  .sheet div { text-align: center; padding: 14px; background: white; margin: 8px 12px; border-radius: 10px; }
+  .sheet .cancel { color: var(--muted); }
+  .replace {
+    position: absolute; z-index: 1; right: 12px; bottom: 12px;
+    background: rgba(255,255,255,.92); border-radius: 999px; padding: 4px 10px; font-size: 12px;
+  }
+  .cover-edit { position: relative; height: 168px; margin: 4px 16px; border-radius: 14px; overflow: hidden; }
+  .flow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 8px 0 14px; }
+  .flow span {
+    background: white; border: 1px solid var(--line); border-radius: 999px; padding: 6px 10px; font-size: 13px;
+  }
+  .flow i { color: var(--muted); font-style: normal; }
+  .tag { display: inline-block; font-size: 12px; color: var(--warn); background: #f8ecdf; border-radius: 999px; padding: 1px 8px; }
+  .checklist td:nth-child(1) { white-space: nowrap; width: 72px; }
+  @media (max-width: 980px) {
+    .layout { grid-template-columns: 1fr; }
+    .toc { position: static; max-height: none; }
+    .figure-grid { grid-template-columns: 1fr; }
+  }
+  @media print {
+    .toc { display: none; }
+    .layout { display: block; max-width: none; }
+    .figure { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside class="toc">
+    <p>目录</p>
+    <a href="#how">怎么确认</a>
+    <a href="#about">产品概述</a>
+    <a href="#map">需求对照</a>
+    <a href="#nouns">旅程与权限</a>
+    <a href="#model">一段旅程里有什么</a>
+    <a href="#flow">使用路径</a>
+    <a href="#splash">入场动画</a>
+    <a href="#fig-1" class="sub">图1 登录</a>
+    <a href="#fig-2" class="sub">图2 目录</a>
+    <a href="#fig-3" class="sub">图3 空目录</a>
+    <a href="#fig-4" class="sub">图4 新建</a>
+    <a href="#fig-5" class="sub">图5 封面 2 秒</a>
+    <a href="#fig-6" class="sub">图6 旅程正文</a>
+    <a href="#fig-7" class="sub">图7 一张张看</a>
+    <a href="#fig-8" class="sub">图8 自动播放</a>
+    <a href="#fig-9" class="sub">图9 单张照片</a>
+    <a href="#fig-10" class="sub">图10 分享整段</a>
+    <a href="#fig-11" class="sub">图11 分享一张</a>
+    <a href="#fig-12" class="sub">图12 我的</a>
+    <a href="#fig-13" class="sub">图13 编辑与封面</a>
+    <a href="#fig-14" class="sub">图14 删除照片</a>
+    <a href="#rules">规则汇总</a>
+    <a href="#scope">第一版范围</a>
+    <a href="#open">已定结论</a>
+    <a href="#check">确认清单</a>
+  </aside>
+  <main>
+    <header class="hero">
+      <div class="seal-row">
+        <div class="seal">途</div>
+        <div>
+          <h1>旅游回忆录小程序</h1>
+          <p class="sub">需求文档 · 第一版界面稿 · 2026年10月27日 · 已按后续修改同步</p>
+        </div>
+      </div>
+    </header>
+
+    <section class="section" id="how">
+      <h2>怎么用这份文档</h2>
+      <p class="lead">这份文档按你的描述，把「我和女朋友的旅游回忆录」整理成可以开发的第一版，并把每一屏画出来给你确认。</p>
+      <p>你说的一个时期、一个独立单位 x，在文档和界面里都叫<strong>一段旅程</strong>。小程序名字用「我们的旅途」。</p>
+      <div class="note">界面里的京都、大理、人名和照片都是示例，用来看版式。真实的标题、文字、时间和照片以后由你们自己填。颜色是建议的手帐气质：米色纸、朱红色、宋体标题。气质如果想换成别的，确认时直接说。</div>
+      <div class="ask">建议从图 1 开始，一张一张回复。符合就说「图1符合」。要改就直接说改哪里，例如「图2卡片改成上下排得更松」。14 张都看完，文档就按你的意见改一版。</div>
+    </section>
+
+    <section class="section" id="about">
+      <h2>产品概述</h2>
+      <p>这是一个微信小程序，用来收你们两个人一起旅行的回忆。每一段旅程单独成册，有自己的封面、一段想说的话、时间和地点，以及这段旅途里的照片。</p>
+      <p>你们各自用自己的微信登录，看的是同一本回忆录。第一版不区分谁是管理员。照片和文字放在云端，这样换一个微信登录，看到的还是同一本，而不是只存在某一台手机里。</p>
+      <p>桌面上已有的记账小程序与这本回忆录无关。</p>
+    </section>
+
+    <section class="section" id="map">
+      <h2>和你原话的对照</h2>
+      <table>
+        <thead><tr><th>你的要求</th><th>落实在</th></tr></thead>
+        <tbody>
+          <tr><td>有目录，分别展示不同时期的旅游经历，一个时期是一个独立单位</td><td>图 2、图 3。一段旅程是独立的一册</td></tr>
+          <tr><td>可以上传旅游相片</td><td>图 4 新建时批量上传，默认没有简介。图 9 一次只处理一张，用来上传或修改这一张，并增加、修改简介</td></tr>
+          <tr><td>有用户系统，不同微信用户可以登录，第一版权限相同</td><td>图 1 登录。用户是 admin 或 guest，写在上面的权限说明里。图 12 进入设置。设置里可以打包下载全部旅程，超级用户还能改别人的身份和旅程分类</td></tr>
+          <tr><td>不同时期可以自定义封面</td><td>图 4、图 5、图 13</td></tr>
+          <tr><td>可以按一张照片分享，也可以按一整段旅程分享给微信朋友</td><td>图 10、图 11</td></tr>
+          <tr><td>点开一段先看封面 2 秒，再进入这段经历：标题下面是自定义文字，然后是时间和地点，再下面是照片。照片可以有简介，默认没有。可以一张张看，也可以每 2 秒自动滑动播放</td><td>图 5、图 6、图 7、图 8、图 14</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section" id="nouns">
+      <h2>旅程与权限</h2>
+      <p>整个小程序只有一本回忆录。里面有很多段旅程，段与段之间没有从属关系。删除一段，不会影响其他段。</p>
+      <p>任何一个微信用户登录之后，身份是 admin 或 guest，写在 users 表的 role 字段上。没有写过的人默认是 guest。openid 为 of_cmxnZnDVb6aXZKS91q-stvoOs 的人是超级用户，每次登录都是 admin，不能被改成 guest。</p>
+      <p>旅程和旅程里的照片各有一种内容权限：普通或隐藏，字段是 access。没写过的按普通。admin 可以把任意一段旅程、任意一张照片改成普通或隐藏。guest 只能看到普通的旅程和普通的照片，打不开隐藏的那段、那张，也不能改权限。</p>
+      <div class="risk">
+        <b>请特别看这一句。</b>
+        目录里，已上传的右边只有 admin 能看到一个小按钮，点开后把这段旅程设为普通或隐藏。正文里长按拖动照片时，底部托盘最右边也只有 admin 能切换这张照片的权限。guest 看不到这两个入口。超级用户在设置页能看到所有登录过的 openid，并在 admin 和 guest 之间切换其他人。同一页里，只有超级用户能新增旅程分类并选择颜色，再把一段旅程改到某个分类。
+      </div>
+    </section>
+
+    <section class="section" id="model">
+      <h2>一段旅程里有什么</h2>
+      <table>
+        <thead><tr><th>内容</th><th>是否必填</th><th>出现在哪里</th></tr></thead>
+        <tbody>
+          <tr><td>标题</td><td>必填，1 到 30 个字</td><td>目录封面、封面页、正文大标题、分享卡片</td></tr>
+          <tr><td>封面</td><td>可以先不设</td><td>目录卡片、进入时的 2 秒、整段分享图</td></tr>
+          <tr><td>想说的话</td><td>可以空着，不限字数</td><td>只出现在正文里，标题的下面。封面那 2 秒不放这段话</td></tr>
+          <tr><td>时间</td><td>必填，开始和结束两个日期</td><td>封面页和正文。结束日期不能早于开始日期</td></tr>
+          <tr><td>地点</td><td>可以空着，最多 40 个字</td><td>紧挨在时间后面。空着就不显示这一行</td></tr>
+          <tr><td>照片</td><td>可以一段里暂时没有</td><td>地点下面，按添加顺序从上到下</td></tr>
+          <tr><td>照片简介</td><td>默认空，最多 200 个字</td><td>悬浮在那一张照片的左下角。空着就不显示</td></tr>
+          <tr><td>内容权限</td><td>默认普通</td><td>旅程和每一张照片都可以是普通或隐藏。guest 看不到隐藏的旅程和照片</td></tr>
+          <tr><td>分类</td><td>默认红点</td><td>一开始有两种：红点是唐鸿坤和黄静的旅程，黄点是唐鸿坤的旅程。超级用户可以再新增分类，并给它选一个颜色。没分过类的按红点</td></tr>
+        </tbody>
+      </table>
+      <p>时间的写法：同一天只写一天，例如 2026.01.12。同一年省略结束那年，例如 2026.01.12 – 01.15。跨年两边都写年，例如 2025.12.30 – 2026.01.02。</p>
+      <p>封面可以是单独上传的一张图，也可以从这段已经有的照片里指定。单独上传的封面只当封面，不会自动进照片列表。从照片里指定的封面，那张照片仍然留在列表里。删掉一张被用作封面的照片后，封面改用剩下的第一张；一张都不剩，目录就变成没有图片的标题卡片，进入时也不再播放 2 秒封面。</p>
+    </section>
+
+    <section class="section" id="flow">
+      <h2>使用路径</h2>
+      <div class="flow">
+        <span>微信登录</span><i>→</i>
+        <span>旅程目录</span><i>→</i>
+        <span>点开一段</span><i>→</i>
+        <span>封面停留 2 秒</span><i>→</i>
+        <span>正文</span><i>→</i>
+        <span>一张张看，或每张 2 秒播放</span>
+      </div>
+      <p>从目录还可以去：新建一段旅程、我的、设置。从正文还可以去：上传照片、勾选后下载到相册、编辑这段（含更换封面）、分享整段。从单张照片还可以：保存到相册、分享这一张、修改简介、删除。打开小程序时，先播完入场动画再进入目录。</p>
+      <p>返回时的顺序：单张查看回到正文；正文回到目录，不再重播封面，目录沿用已经在内存里的旅程和封面，不重新打开。人如果还停在封面上就返回，直接回目录。新建、删除或改过一段之后，再回到目录才更新列表。</p>
+    </section>
+
+    <section class="section" id="splash">
+      <h2>每次进入时的动画</h2>
+      <p>每次真正打开小程序，先用一整屏盖住后面的界面，动画放完才进入目录。点这一屏不能提前跳过。去相册选照片或拍照时，选完回来不重播这段动画。设置里可以换这一屏的背景图，图片上传到云，所有人看到的是同一张。图会先存到这台手机，动画一开始就铺满，不再等云上的图慢慢出现。没换过时，仍是原来的米色。</p>
+      <ul>
+        <li>正中一枚空心的粉红爱心。它比最初那版小，整颗都露在画面里，不被裁掉。</li>
+        <li>爱心正中按三行排开，保持颜文字的样子：</li>
+      </ul>
+      <p class="lead" style="text-align:center; line-height:1.7;">(♡˙︶˙♡)<br>宝子 爱你<br>♡　♡　♡</p>
+      <ul>
+        <li>除了这枚大爱心，还有许多红色小爱心从屏幕下方快速往上飘，大小和出现时间略有差别。</li>
+        <li>大爱心上方和两侧放能看清的烟花。火星要比一个小点大，向外散开，中心有一闪。</li>
+      </ul>
+      <p>另外，在任意界面点空白处会冒出小爱心，按住不放就一直冒。按钮上的操作不冒爱心。</p>
+    </section>
+
+    <section class="section" id="figures">
+      <h2>界面稿</h2>
+      <p>一共 14 张。图 5 和图 8 顶部的白线，在这份文档里会按 2 秒反复走完，用来感觉时长。真机上封面只走一遍；自动播放是每一张各走一遍 2 秒。</p>
+
+      <article class="figure" id="fig-1">
+        <div class="kicker">图 1</div>
+        <h2>微信登录</h2>
+        <div class="figure-grid">
+          <div class="stage">
+            <div>
+              <div class="phone"><div class="screen">
+                <div class="status"><span>9:41</span><span class="right">5G <span class="battery"><i></i></span></span></div>
+                <div class="nav"><span></span><span></span><span class="capsule"><span class="dots">···</span><span class="ring"></span></span></div>
+                <div class="login">
+                  <div class="mid">
+                    <div class="heart" aria-hidden="true"><svg viewBox="0 0 24 22"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="M12 19.6 10.7 18.4C5.4 13.6 2.2 10.7 2.2 7.2 2.2 4.4 4.4 2.3 7.2 2.3c1.6 0 3.1.7 4.1 1.9.3.3.8.3 1.1 0 1-1.2 2.5-1.9 4.1-1.9 2.8 0 5 2.1 5 4.9 0 3.5-3.2 6.4-8.5 11.2L12 19.6z"/></svg></div>
+                    <h2>我们的旅途</h2>
+                    <p class="desc">唐鸿坤和黄静的旅游回忆录</p>
+                  </div>
+                  <button class="wx">微信登录</button>
+                </div>
+              </div></div>
+              <p class="stage-cap">未登录时的第一屏</p>
+            </div>
+          </div>
+          <div class="spec">
+            <h3>这屏做什么</h3>
+            <p>确认是哪一个微信用户，然后进入同一本回忆录。</p>
+            <h3>画面</h3>
+            <ul>
+              <li>标题上方是一枚空心的粉红爱心。</li>
+              <li>中间是名字「我们的旅途」，下面一行是「唐鸿坤和黄静的旅游回忆录」。</li>
+              <li>爱心上面先选微信头像、填写微信昵称，下方是「微信登录」。按钮下面不再放说明文字。</li>
+              <li>右上角胶囊是微信自带的，我们不在那里放自己的按钮。</li>
+            </ul>
+            <h3>操作</h3>
+            <ul>
+              <li>没有登录记录时，打开小程序先到这一屏。点头像选用微信头像，点昵称用键盘带出的微信昵称，再点「微信登录」。</li>
+              <li>点「微信登录」时，把头像和昵称一起上传。users 里已经有这个微信就更新这一条，没有就新建一条。</li>
+              <li>已经登录过、本机还有记录的人，下次打开直接进入图 2，不再看这屏。</li>
+              <li>退出登录在图 12。退出后，下次打开回到这屏。</li>
+            </ul>
+            <h3>规则</h3>
+            <ul>
+              <li>用这次微信登录拿到的头像和昵称写入用户表。同一个微信只保留一条：已有就更新，没有就创建。</li>
+              <li>退出登录在图 12。退出后清掉本机记录，下次打开回到这屏。</li>
+            </ul>
+            <div class="ask">确认这张：回复「图1符合」，或直接说要改什么。</div>
+          </div>
+        </div>
+      </article>
+
+      <article class="figure" id="fig-2">
+        <div class="kicker">图 2</div>
+        <h2>旅程目录</h2>
+        <div class="figure-grid">
+          <div class="stage">
+            <div>
+              <div class="phone"><div class="screen auto">
+                <div class="status"><span>9:41</span><span class="right">5G <span class="battery"><i></i></span></span></div>
+                <div class="nav"><span></span><span class="title">唐鸿坤和黄静的旅程</span><span class="capsule"><span class="dots">···</span><span class="ring"></span></span></div>
+                <div class="intro-row"><p class="intro-line">和你走过的路</p><span class="tools"><span class="layout-chip">大图</span><span class="caret-btn" aria-hidden="true"><i></i></span></span></div>
+                <div class="year">2026</div>
+                <article class="poster">
+                  <div class="scene s-kyoto"></div>
+                  <span class="count">24 张</span>
+                  <span class="flag">已上传</span>
+                  <div class="scrim"><h3>京都初雪</h3><p>2026.01.12 – 01.15 · 京都</p></div>
+                  <span class="cat-dot red"></span>
+                </article>
+                <div class="year">2025</div>
+                <article class="poster">
+                  <div class="scene s-dali"></div>
+                  <span class="count">36 张</span>
+                  <span class="flag wait">未上传</span>
+                  <div class="scrim"><h3>风停在洱海边</h3><p>2025.04.02 – 04.06 · 大理</p></div>
+                  <span class="cat-dot yellow"></span>
+                </article>
+                <div class="fab-space"></div>
+                <div class="fab">＋ 新旅程</div>
+                <div class="tabs">
+                  <div class="on">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 4h10a2 2 0 0 1 2 2v14l-7-3-7 3V6a2 2 0 0 1 2-2z"/></svg>
+                    旅程
+                  </div>
+                  <div>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="9" r="3"/><path d="M6 19c1.2-2.5 3-3.8 6-3.8S16.8 16.5 18 19"/></svg>
+                    我的
+                  </div>
+                </div>
+              </div></div>
+              <p class="stage-cap">登录后的首页。后面几张图点开的是「京都初雪」</p>
+            </div>
+          </div>
+          <div class="spec">
+            <h3>这屏做什么</h3>
+            <p>把不同时期的旅行分成独立的一册来浏览。一册就是一段旅程。</p>
+            <h3>画面</h3>
+            <ul>
+              <li>最上面的标题是「唐鸿坤和黄静的旅程」。这个标题和下面「和你走过的路」那一行一起悬浮：往下翻旅程时，标题、这句话、布局按钮、下拉按钮都留在屏幕上。</li>
+              <li>「和你走过的路」右边有一个小按钮，用来切换下面三种布局。当前是哪一种，按钮上就写哪一种。</li>
+              <li>布局按钮再右边有一个没有文字的小下拉按钮。点开后列出每一段旅程的地点，这个下拉列表贴着按钮，也一起悬浮。点某个地点，就在当前这种布局里滚到这一段所在的位置，不进入这段旅程。没有填写地点的旅程不出现在这里。两个旅程地点相同时，后面加上这段的标题。</li>
+              <li>每一册是一张大封面。封面上有标题、时间、地点。</li>
+              <li>左上角是这段照片的张数。右上角是这一段自己的上传状态：已上传，或未上传。不是按年份标一次。封面右下角有一颗小圆点：红点是唐鸿坤和黄静的旅程，黄点是唐鸿坤的旅程。没分过类的也用红点。</li>
+              <li>不同分类之间空开一行，这一行左边是分类颜色，右边是分类名字。红点是唐鸿坤和黄静的旅程，黄点是唐鸿坤的旅程，这两类在最上面。新加的分类排在后面。同一类里面再按年份分组，出发日期越晚的越靠前。</li>
+              <li>想说的话不放在目录上，避免卡片变成文章。那段话在点进去之后才出现。</li>
+              <li>右下角「新旅程」。底部可以去「我的」。</li>
+            </ul>
+            <h3>操作</h3>
+            <ul>
+              <li>点右上角「未上传」，把这一段传到云上。已经在云上的显示「已上传」。admin 在「已上传」右边还有一个小按钮，点开后把这段设为普通或隐藏。guest 看不到这个按钮，也看不到隐藏的旅程。</li>
+              <li>点某一册，进入图 5，先看封面 2 秒。</li>
+              <li>点「新旅程」，进入图 4。</li>
+              <li>目录上不能左滑删除，避免误删。删除放在图 13。</li>
+            </ul>
+            <h3>规则</h3>
+            <ul>
+              <li>没有封面、也还没有照片时，这一册用米色底加大标题，不显示假图片。</li>
+              <li>地点空着时，封面底部只留时间。</li>
+              <li class="suggest"><span class="tag">建议</span> 同一年再按最近编辑过的排在前面。</li>
+            </ul>
+            <div class="ask">确认这张：回复「图2符合」，或直接说要改什么。</div>
+          </div>
+        </div>
+      </article>
+
+      <article class="figure" id="fig-2-layouts">
+        <div class="kicker">图 2 的三种布局</div>
+        <h2>目录可以换成另外两种看法</h2>
+        <p>「和你走过的路」右边的小按钮按顺序切换：大图、方块、按年。三种都先按分类隔开，每一类上面一行写出分类名字和颜色。红点、黄点在最上面，新加的分类在后面。同一类里再按出发日期越晚的越靠前。上传标记挂在每一段旅程上，分类圆点在封面右下角。</p>
+        <div class="layout-row">
+          <div>
+            <div class="phone slim"><div class="screen">
+              <div class="status"><span>9:41</span><span class="right">5G</span></div>
+              <div class="nav"><span></span><span class="title">唐鸿坤和黄静的旅程</span><span class="capsule"><span class="dots">···</span><span class="ring"></span></span></div>
+              <div class="intro-row"><p class="intro-line">和你走过的路</p><span class="layout-chip">大图</span></div>
+              <div class="year">2026</div>
+              <article class="poster" style="height:150px;">
+                <div class="scene s-kyoto"></div>
+                <span class="count">24 张</span>
+                <span class="flag">已上传</span>
+                <div class="scrim"><h3>京都初雪</h3><p>2026.01.12 – 01.15</p></div>
+              </article>
+              <div class="year">2025</div>
+              <article class="poster" style="height:150px;">
+                <div class="scene s-dali"></div>
+                <span class="count">36 张</span>
+                <span class="flag wait">未上传</span>
+                <div class="scrim"><h3>风停在洱海边</h3><p>2025.04.02 – 04.06</p></div>
+              </article>
+            </div></div>
+            <p class="stage-cap">大图：一段旅程一行</p>
+          </div>
+          <div>
+            <div class="phone slim"><div class="screen">
+              <div class="status"><span>9:41</span><span class="right">5G</span></div>
+              <div class="nav"><span></span><span class="title">唐鸿坤和黄静的旅程</span><span class="capsule"><span class="dots">···</span><span class="ring"></span></span></div>
+              <div class="intro-row"><p class="intro-line">和你走过的路</p><span class="layout-chip">方块</span></div>
+              <div class="year">2026</div>
+              <div class="sq-row">
+                <div class="sq"><div class="scene s-kyoto"></div><span class="flag">已上传</span><h3>京都初雪</h3></div>
+                <div class="sq"><div class="scene s-temple"></div><span class="flag">已上传</span><h3>清水寺</h3></div>
+              </div>
+              <div class="year">2025</div>
+              <div class="sq-row">
+                <div class="sq"><div class="scene s-dali"></div><span class="flag wait">未上传</span><h3>风停在洱海边</h3></div>
+                <div class="sq" style="background:#f3ece2;"><h3 style="color:#221c16; text-shadow:none;">还没封面</h3></div>
+              </div>
+            </div></div>
+            <p class="stage-cap">方块：一行两段</p>
+          </div>
+          <div>
+            <div class="phone slim"><div class="screen">
+              <div class="status"><span>9:41</span><span class="right">5G</span></div>
+              <div class="nav"><span></span><span class="title">唐鸿坤和黄静的旅程</span><span class="capsule"><span class="dots">···</span><span class="ring"></span></span></div>
+              <div class="intro-row"><p class="intro-line">和你走过的路</p><span class="layout-chip">按年</span></div>
+              <div class="year">2026</div>
+              <div class="row-card">
+                <div class="row-thumb"><div class="scene s-kyoto"></div></div>
+                <div class="txt"><b>京都初雪</b><p>2026.01.12 – 01.15 · 已上传</p></div>
+              </div>
+              <div class="row-card">
+                <div class="row-thumb"><div class="scene s-temple"></div></div>
+                <div class="txt"><b>清水寺</b><p>2026.01.14 · 已上传</p></div>
+              </div>
+              <div class="year">2025</div>
+              <div class="row-card">
+                <div class="row-thumb"><div class="scene s-dali"></div></div>
+                <div class="txt"><b>风停在洱海边</b><p>2025.04.02 – 04.06 · 未上传</p></div>
+              </div>
+            </div></div>
+            <p class="stage-cap">按年：同一年里一段一行，缩成横条</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="figure" id="fig-3">
+        <div class="kicker">图 3</div>
+        <h2>目录还是空的</h2>
+        <div class="figure-grid">
+          <div class="stage">
+            <div>
+              <div class="phone"><div class="screen">
+                <div class="status"><span>9:41</span><span class="right">5G <span class="battery"><i></i></span></span></div>
+                <div class="nav"><span></span><span class="title">唐鸿坤和黄静的旅程</span><span class="capsule"><span class="dots">···</span><span class="ring"></span></span></div>
+                <div class="empty">
+                  <h3>还没有旅程</h3>
+                  <p>你们一起去过的地方<br>会在这里一段一段收好</p>
+                  <div class="solid-btn" style="margin:0; min-width:180px;">写下第一段</div>
+                </div>
+                <div class="tabs">
+                  <div class="on">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 4h10a2 2 0 0 1 2 2v14l-7-3-7 3V6a2 2 0 0 1 2-2z"/></svg>
+                    旅程
+                  </div>
+                  <div>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="9" r="3"/><path d="M6 19c1.2-2.5 3-3.8 6-3.8S16.8 16.5 18 19"/></svg>
+                    我的
+                  </div>
+                </div>
+              </div></div>
+              <p class="stage-cap">第一次使用，或全部删光之后</p>
+            </div>
+          </div>
+          <div class="spec">
+            <h3>这屏做什么</h3>
+            <p>告诉人这里还没有内容，并给出唯一的下一步。</p>
+            <h3>操作</h3>
+            <ul>
+              <li>点「写下第一段」，进入图 4。</li>
+              <li>底部「我的」仍然可以去看自己的微信身份。</li>
+            </ul>
+            <div class="ask">确认这张：回复「图3符合」，或直接说要改什么。</div>
+          </div>
+        </div>
+      </article>
+
+      <article class="figure" id="fig-4">
+        <div class="kicker">图 4</div>
+        <h2>新建一段旅程</h2>
+        <div class="figure-grid">
+          <div class="stage">
+            <div>
+              <div class="phone"><div class="screen auto">
+                <div class="status"><span>9:41</span><span class="right">5G <span class="battery"><i></i></span></span></div>
+                <div class="nav"><span class="back">〈</span><span class="title">新建旅程</span><span class="capsule"><span class="dots">···</span><span class="ring"></span></span></div>
+                <div class="cover-slot"><b>设置封面</b><span>可以现在设，也可以以后再换</span></div>
+                <div class="field-label">标题</div>
+                <div class="field ghost">这段旅程叫什么</div>
+                <div class="field-label">时间</div>
+                <div class="row2"><div class="field ghost">开始日期</div><div class="field ghost">结束日期</div></div>
+                <div class="field-label">地点</div>
+                <div class="field ghost">城市，或一个地方</div>
+                <div class="field-label">标题下面想说的话</div>
+                <div class="field area ghost">可以不写。写了会出现在正文标题的下面，不会出现在封面那 2 秒里。</div>
+                <div class="batch">
+                  <b>批量上传照片</b>
+                  <span class="hint">一次可选多张。这里上传的照片默认没有简介。</span>
+                  <div class="pick">
+                    <div class="thumb"><div class="scene s-river"></div><span class="x">×</span></div>
+                    <div class="thumb"><div class="scene s-temple"></div><span class="x">×</span></div>
+                    <div class="thumb"><div class="scene s-night"></div><span class="x">×</span></div>
+                    <div class="add-thumb">＋</div>
+                  </div>
+                </div>
+                <div class="solid-btn">完成</div>
+              </div></div>
+              <p class="stage-cap">最下面批量选照片，默认没有简介</p>
+            </div>
+          </div>
+          <div class="spec">
+            <h3>这屏做什么</h3>
+            <p>创建一册新的旅程，并可以在这一页把照片一起放进来。</p>
+            <h3>画面</h3>
+            <ul>
+              <li>封面、标题、开始和结束日期、地点、分类、想说的话。</li>
+              <li>最下面是批量上传照片。选中的照片只显示缩略图，没有简介输入框。</li>
+              <li>右上角留给微信胶囊，所以「完成」放在上传区下面，不放在右上角。</li>
+            </ul>
+            <h3>操作</h3>
+            <ul>
+              <li>点封面区域，可以从相册选一张只做封面的图。</li>
+              <li>地点下面可以选择分类。默认是唐鸿坤和黄静的旅程。这里列出已经有的分类，包含后来新增的。</li>
+              <li>点「＋」或上传区，从相册选择照片或视频，也可以拍照、拍视频。微信相册每次最多交出 20 个，选完就回到这一页，想再加再点一次。微信还没把原图交出来时，这一页转圈并写明正在读取原图。预览小图一次同时压缩 4 张。视频在目录和正文里显示封面，点开后播放。苹果实况照片按相册交出来的原文件上传，这一页用能显示的预览图。</li>
+              <li>点缩略图上的 ×，拿掉还没保存的那张。</li>
+              <li>时间用日期选择，不用手打。</li>
+              <li>点「完成」后回到目录，新的一册按它的出发日期排进去，照片接在这段里面。</li>
+              <li>左上角返回等于取消，不保存。</li>
+            </ul>
+            <h3>规则</h3>
+            <ul>
+              <li>标题和时间必填。封面、地点、想说的话、照片都可以空。</li>
+              <li>在这里上传的照片默认没有简介，这一页不能写简介。</li>
+              <li>以后要给某一张增加或修改简介，用图 9，一次一张。图 14 只负责删除这张照片。</li>
+              <li>标题不能换行。</li>
+              <li>结束日期早于开始日期时，不能完成，并提示改日期。</li>
+            </ul>
+            <div class="ask">确认这张：回复「图4符合」，或直接说要改什么。</div>
+          </div>
+        </div>
+      </article>
+
+      <article class="figure" id="fig-5">
+        <div class="kicker">图 5</div>
+        <h2>封面展示 2 秒</h2>
+        <div class="figure-grid">
+          <div class="stage">
+            <div>
+              <div class="phone"><div class="screen light" style="min-height:680px;background:#1d2c44;">
+                <div class="timer" data-timer="2"><i></i></div>
+                <div class="status"><span>9:41</span><span class="right">5G <span class="battery"><i></i></span></span></div>
+                <div class="nav"><span class="back">〈</span><span></span><span class="capsule"><span class="dots">···</span><span class="ring"></span></span></div>
+                <div class="scene s-kyoto"></div>
+                <div class="skip">轻点跳过</div>
+                <div class="cover-copy">
+                  <h3>京都初雪</h3>
+                  <p class="meta">2026.01.12 – 01.15</p>
+                  <p class="meta">京都</p>
+                  <p class="meta">2 秒后进入</p>
+                </div>
+              </div></div>
+              <p class="stage-cap">进度在文档里循环，只为了让你感觉 2 秒。真机只播放一遍</p>
+            </div>
+          </div>
+          <div class="spec">
+            <h3>这屏做什么</h3>
+            <p>点开一册之后，先把封面给你们看满 2 秒，再进入正文。</p>
+            <h3>画面</h3>
+            <ul>
+              <li>全屏封面。</li>
+              <li>下方是标题、时间、地点。</li>
+              <li>不放「想说的话」。那段话在下一屏，标题下面。</li>
+              <li>顶部细线表示这 2 秒。</li>
+            </ul>
+            <h3>操作</h3>
+            <ul>
+              <li>封面图显示出来之后才开始计 2 秒。还在加载时不倒计时，避免没看清就跳走。</li>
+              <li>2 秒结束，自动进入图 6。</li>
+              <li>左上角返回，回到目录，不进入正文。</li>
+            </ul>
+            <h3>规则</h3>
+            <ul>
+              <li>轻点画面可以立刻进入正文，不必等满 2 秒。</li>
+              <li>没有封面时，跳过这一屏，直接进入图 6。</li>
+              <li>从正文退回目录后再次点开，会再看一次封面。</li>
+              <li>已经进了正文，再从单张照片退回来，不重播封面。</li>
+              <li>封面加载失败时，用深色底配上标题和时间，仍然停留 2 秒。</li>
+            </ul>
+            <div class="ask">这张已确认。封面支持轻点跳过。</div>
+          </div>
+        </div>
+      </article>
+
+      <article class="figure" id="fig-6">
+        <div class="kicker">图 6</div>
+        <h2>这段旅程的正文</h2>
+        <div class="figure-grid">
+          <div class="stage">
+            <div>
+              <div class="phone"><div class="screen auto">
+                <div class="status"><span>9:41</span><span class="right">5G <span class="battery"><i></i></span></span></div>
+                <div class="nav"><span class="back">〈</span><span class="title">京都</span><span class="capsule"><span class="dots">···</span><span class="ring"></span></span></div>
+                <div class="article">
+                  <h3>京都初雪</h3>
+                  <p class="story">下了火车就在下雪。你把围巾分我一半，我们沿着鸭川走，谁都没有急着去下一个地方。</p>
+                  <p class="when">2026.01.12 – 01.15</p>
+                  <p class="where"><span>京都</span><em class="edit-link">编辑</em></p>
+                </div>
+                <div class="intro-row" style="margin-top:10px; justify-content:flex-end;"><span class="layout-chip">大图</span></div>
+                <div class="photo"><div class="scene s-river"></div></div>
+                <div class="photo"><div class="scene s-temple"></div><span class="oncap">台阶很多，你走得很慢。</span></div>
+                <div class="dock">
+                  <span>上传照片</span>
+                  <span>一张张看</span>
+                  <span>自动播放</span>
+                  <span>分享这段</span>
+                </div>
+              </div></div>
+              <p class="stage-cap">大图：照片按原图比例，简介贴在照片左下角。右边的按钮还可换成小图、四图</p>
+              <div class="phone" style="margin-top:18px;"><div class="screen auto">
+                <div class="status"><span>9:41</span><span class="right">5G</span></div>
+                <div class="nav"><span class="back">〈</span><span class="title">京都</span><span class="capsule"><span class="dots">···</span><span class="ring"></span></span></div>
+                <div class="intro-row" style="justify-content:flex-end;"><span class="layout-chip">小图</span></div>
+                <div class="mini-grid">
+                  <div class="sq"><div class="scene s-river"></div></div>
+                  <div class="sq"><div class="scene s-temple"></div></div>
+                  <div class="sq"><div class="scene s-kyoto"></div></div>
+                  <div class="sq"><div class="scene s-dali"></div></div>
+                </div>
+                <div class="drag-tray"><span class="on">删除</span><span>增加简介</span></div>
+              </div></div>
+              <p class="stage-cap">小图：一行两张。长按可拖到别的位置换顺序，拖到下面则删除或写简介</p>
+            </div>
+          </div>
+          <div class="spec">
+            <h3>这屏做什么</h3>
+            <p>封面 2 秒之后读这一段。正文顺序固定为下面这五层，也是这张图最需要对上的地方。</p>
+            <ol>
+              <li>标题</li>
+              <li>你们自己写的文字</li>
+              <li>时间</li>
+              <li>地点</li>
+              <li>照片。某张有简介时，简介悬浮在这张照片的左下角，不另起一行。没有简介就不显示。</li>
+            </ol>
+            <h3>画面</h3>
+            <ul>
+              <li>导航栏中间写这段旅程的地点。地点空着时，改用这段的标题。大标题仍然放在正文里。地点标题和左边的返回按钮悬浮在最上面，往下翻照片时一直留在屏幕上。</li>
+              <li>示例里第一张照片没有简介，第二张有。简介贴在照片左下角。没有简介的照片不留空行。</li>
+              <li>照片上方有布局按钮，按「大图」「小图」「四图」循环切换。大图按原图比例铺开。小图缩成一行两张的方块。四图缩成一行四张的方块。</li>
+              <li>底部四个操作：上传照片、一张张看、自动播放、分享这段。它们是操作，不插在文字和时间中间。</li>
+            </ul>
+            <h3>操作</h3>
+            <ul>
+              <li>点某一张照片，从图 7 打开，并且从点的那张开始。进入上传页，或点开照片再返回，这段正文里已经显示的照片留着，不重新清空。</li>
+              <li>长按一张照片再拖到另一张的位置，松手后顺序就换过来。长按时手机不震动。拖到屏幕最下方：左边是删除，右边是增加简介。已经有简介时，右边写成「修改简介」。admin 再往右还能把这张照片设为普通或隐藏；guest 没有这一格。松手才生效，没拖进这些格子、也没换位置，就取消。照片上方不再放这句操作说明。隐藏的照片左上角给 admin 标「隐藏」，guest 看不到这些照片。</li>
+              <li>布局按钮左边有「选择」。点进去后，再点照片就是勾选，可以一次勾很多张。底部可以下载到相册、删除这些，或写成同一条简介。admin 还可以把勾中的设为隐藏或普通；guest 没有隐藏这一项。点「取消」退出勾选。勾选时不再长按拖动。</li>
+              <li>点「一张张看」，从第一张进入图 7。</li>
+              <li>点「自动播放」，从第一张进入图 8。</li>
+              <li>点「上传照片」进入图 9。点「分享这段」发出图 10 的卡片。</li>
+              <li>编辑文字、时间和封面不放在这四个按钮里。点地点右侧的「编辑」进入图 13。</li>
+            </ul>
+            <h3>规则</h3>
+            <ul>
+              <li>文字、地点如果空着，那一行不占位置。时间必有。</li>
+              <li>一段里还没有照片时，地点下面写「还没有照片」，并保留「上传照片」。</li>
+              <li>照片可以是普通图片、视频，或苹果实况照片。视频格子上标「视频」，点开后播放。实况按原文件保存，格子上能显示时用预览图；微信如果另外交出了那段短视频，单张查看里可以按住看。没有短视频时，不把静图再转成别的格式。</li>
+              <li>照片很多时向下滚动。大图不裁成正方形，按原图比例完整铺开。小图一行两张，四图一行四张。</li>
+              <li>新上传的照片仍接在最后。之后可以长按拖动，改这一段里照片的先后顺序。</li>
+            </ul>
+            <div class="ask">确认这张：回复「图6符合」，或直接说要改什么。</div>
+          </div>
+        </div>
+      </article>
+
+      <article class="figure" id="fig-7">
+        <div class="kicker">图 7</div>
+        <h2>一张一张看</h2>
+        <div class="figure-grid">
+          <div class="stage">
+            <div>
+              <div class="phone"><div class="screen viewer">
+                <div class="status"><span>9:41</span><span class="right">5G <span class="battery"><i></i></span></span></div>
+                <div class="nav"><span class="back">〈</span><span class="title">2 / 24</span><span class="capsule"><span class="dots">···</span><span class="ring"></span></span></div>
+                <div class="photo-full"><div class="scene s-temple"></div><span class="oncap">台阶很多，你走得很慢。</span></div>
+                <div class="v-bottom">
+                  <div class="dock4">
+                    <span>管理</span>
+                    <span>分享这张</span>
+                    <span>保存</span>
+                    <span>自动播放</span>
+                  </div>
+                  <div class="stamp">2026.11.02 10:35:08</div>
+                </div>
+              </div></div>
+              <p class="stage-cap">从正文点进第二张。左右滑动换上一张、下一张。新上传的照片在最右下角有上传时间</p>
+            </div>
+          </div>
+          <div class="spec">
+            <h3>这屏做什么</h3>
+            <p>一次只看一张，由你们自己滑。</p>
+            <h3>画面</h3>
+            <ul>
+              <li>照片完整落在深色背景上。竖图尽量铺满，横图上下留深色边，不裁切。</li>
+              <li>有简介时，简介悬浮在这张照片的左下角，不压成图片下面单独的一块。没有简介就不显示。这张示例有简介。</li>
+              <li>每张照片都会在这一屏最右下角用小字显示上传时的年月日时分秒，落在底部操作条里，不压在照片上。单独记下的上传时间优先；以前没单独记的，用这张照片写入回忆录的时间。正文列表里不显示。视频不显示。</li>
+              <li>顶部是第几张。底部是管理、分享这张、保存、自动播放。只有一张时不显示自动播放。</li>
+            </ul>
+            <h3>操作</h3>
+            <ul>
+              <li>左滑下一张，右滑上一张。没有放大时才能换张。停在目标那张，不会自己再走。</li>
+              <li>双指张开可以放大当前这张，放大后单指拖动查看指定部位。双指捏回或双击回到原来的大小。放大时不会滑到旁边一张。</li>
+              <li>第一张不能再往右，最后一张不能再往左。</li>
+              <li>点「自动播放」，从当前这张开始进入图 8，而不是跳回第一张。</li>
+              <li>点「保存」，把当前这张的原文件存进手机相册。视频存成视频。第一次会请你允许写入相册。</li>
+              <li>点「分享这张」发出图 11 的卡片。点「管理」进入图 14。</li>
+              <li>返回回到图 6，不重播封面。</li>
+            </ul>
+            <h3>规则</h3>
+            <ul>
+              <li>这一段只有 1 张照片时，不显示左右滑动，也不显示自动播放。</li>
+            </ul>
+            <div class="ask">确认这张：回复「图7符合」，或直接说要改什么。</div>
+          </div>
+        </div>
+      </article>
+
+      <article class="figure" id="fig-8">
+        <div class="kicker">图 8</div>
+        <h2>每 2 秒自动滑动播放</h2>
+        <div class="figure-grid">
+          <div class="stage">
+            <div>
+              <div class="phone"><div class="screen viewer">
+                <div class="timer" data-timer="2"><i></i></div>
+                <div class="status"><span>9:41</span><span class="right">5G <span class="battery"><i></i></span></span></div>
+                <div class="nav"><span class="back">〈</span><span class="title">3 / 24</span><span class="capsule"><span class="dots">···</span><span class="ring"></span></span></div>
+                <div class="photo-full"><div class="scene s-night"></div></div>
+                <div class="v-bottom">
+                  <p class="progress-label">每张停留 2 秒，然后滑到下一张</p>
+                  <div class="dock2">
+                    <span>暂停</span>
+                    <span>分享这张</span>
+                  </div>
+                </div>
+              </div></div>
+              <p class="stage-cap">示例停在第三张。这张没有简介，所以画面上不出现简介</p>
+            </div>
+          </div>
+          <div class="spec">
+            <h3>这屏做什么</h3>
+            <p>照片自动播放。每一张停留 2 秒，然后向左滑出，下一张从右边进来。</p>
+            <h3>画面</h3>
+            <ul>
+              <li>和一张张看是同一套画面，多一条 2 秒进度。</li>
+              <li>有简介时，简介同样悬浮在这张照片的左下角。这张示例没有简介，所以不出现这段文字。</li>
+              <li>「自动播放」换成「暂停」。</li>
+            </ul>
+            <h3>操作</h3>
+            <ul>
+              <li>当前这张是照片时，显示出来才开始数 2 秒。当前这张是视频时，等这段视频播完再进下一张，不按 2 秒切走。</li>
+              <li>点「暂停」，停在当前张，回到图 7 的手动状态。</li>
+              <li>播放过程中如果用手滑到旁边一张，自动播放暂停，改由自己控制。</li>
+              <li>播到最后一张，停住，不再跳回第一张。</li>
+            </ul>
+            <div class="ask">确认这张：回复「图8符合」，或直接说要改什么。如果希望播完循环，在这里说。</div>
+          </div>
+        </div>
+      </article>
+
+      <article class="figure" id="fig-9">
+        <div class="kicker">图 9</div>
+        <h2>单独处理一张照片</h2>
+        <div class="figure-grid">
+          <div class="stage">
+            <div>
+              <div class="phone"><div class="screen auto">
+                <div class="status"><span>9:41</span><span class="right">5G <span class="battery"><i></i></span></span></div>
+                <div class="nav"><span class="back">〈</span><span class="title">上传照片</span><span class="capsule"><span class="dots">···</span><span class="ring"></span></span></div>
+                <p class="intro-line">可以一次选多张。点其中一张，再写这一张的简介。</p>
+                <div class="pick" style="display:flex; gap:8px; margin:8px 16px 0;">
+                  <div class="thumb" style="width:72px;height:72px;position:relative;border-radius:8px;overflow:hidden;box-shadow:0 0 0 2px #a33b32;"><div class="scene s-temple"></div></div>
+                  <div class="thumb" style="width:72px;height:72px;position:relative;border-radius:8px;overflow:hidden;"><div class="scene s-kyoto"></div></div>
+                  <div class="add-thumb">＋</div>
+                </div>
+                <div class="field-label">这一张的简介</div>
+                <div class="field area">台阶很多，你走得很慢。</div>
+                <p class="intro-line">简介只属于当前点中的这一张。可以不写。</p>
+                <div class="solid-btn" style="background:#fff;color:#221c16;border:1px solid #221c16;">拍照</div>
+                <div class="solid-btn">保存</div>
+              </div></div>
+              <p class="stage-cap">点中的那一张会描边。修改已经保存的照片时，仍然只显示这一张</p>
+            </div>
+          </div>
+          <div class="spec">
+            <h3>这屏做什么</h3>
+            <p>从正文「上传照片」进来时，微信相册每次最多交出 20 张，选完就回到上传页，想再加再点一次。微信还没把原图交出来时，这一页转圈并写明正在读取原图。预览小图一次同时压缩 4 张。点中其中一张，再写这一张的简介。也可以点「拍照」，打开相机拍一张，拍完先放在这一页，和其他照片一起点保存再上传。苹果实况照片按原文件上传，页面用预览图显示。从已经有的照片进来修改时，仍然只处理这一张。</p>
+            <h3>画面</h3>
+            <ul>
+              <li>上传时，照片排成可以点选的小图。当前点中的那一张有描边，下面是这一张的简介。</li>
+              <li>修改已经保存的照片时，仍然只有这一张，下面是它的简介。</li>
+            </ul>
+            <h3>操作</h3>
+            <ul>
+              <li>从正文点「上传照片」进来时，可以一次从相册选多张，也可以再点「＋」继续加。点其中一张，简介就写成这一张的。</li>
+              <li>点「拍照」打开相机。拍完先放进这一页的照片列表，可以写简介，再点保存才上传。拍完留在这一页，可以再拍。</li>
+              <li>从已有照片进来时，带上原来的照片和简介。点「重新选择这一张」可以换成另一张，换完仍然只有这一张。</li>
+              <li>点「保存」后回到进来之前的那一页。新照片接在这段已有照片的后面。</li>
+              <li>上传失败就留在这一页，可以再试一次。</li>
+            </ul>
+            <h3>规则</h3>
+            <ul>
+              <li>从正文上传时可以一次保存多张，每张带着自己的简介，接在这段已有照片的后面。简介可以空着。</li>
+              <li>简介可以空着。空着保存后，正文和单张查看都不显示简介。</li>
+              <li>这里不负责删除，删除在图 14。这里也不设封面。</li>
+              <li>可以上传照片和视频。视频用相册给出的封面在列表里显示，点开后播放。</li>
+              <li>苹果实况照片按相册交出来的原文件上传，不再转成 JPEG。页面用一张预览图显示，下载时保存的仍是原文件。微信选图不会把实况里的短视频交给小程序；交出来的如果已经是静图，存进相册的也是这张静图。</li>
+            </ul>
+            <div class="ask">确认这张：回复「图9符合」，或直接说要改什么。</div>
+          </div>
+        </div>
+      </article>
+
+      <article class="figure" id="fig-10">
+        <div class="kicker">图 10</div>
+        <h2>把一整段分享给朋友</h2>
+        <div class="figure-grid">
+          <div class="stage">
+            <div>
+              <div class="phone"><div class="screen chat">
+                <div class="status"><span>9:41</span><span class="right">5G <span class="battery"><i></i></span></span></div>
+                <div class="nav"><span class="back">〈</span><span class="title">微信好友</span><span class="capsule"><span class="dots">···</span><span class="ring"></span></span></div>
+                <div class="msg">
+                  <div class="ava">禾</div>
+                  <div class="mp">
+                    <div class="mp-head"><span class="mp-dot">途</span>我们的旅途</div>
+                    <div class="mp-title">京都初雪</div>
+                    <div class="mp-img"><div class="scene s-kyoto"></div></div>
+                  </div>
+                </div>
+              </div></div>
+              <p class="stage-cap">朋友在微信聊天里看到的卡片。卡片外框以微信为准，我们决定标题和图片</p>
+            </div>
+          </div>
+          <div class="spec">
+            <h3>这屏做什么</h3>
+            <p>从正文的「分享这段」把这一整册发给微信好友。</p>
+            <h3>卡片上有什么</h3>
+            <ul>
+              <li>图片用封面。没有封面时用这段的第一张照片。封面和照片都没有时，用一张只有标题的底图。</li>
+              <li>标题用旅程标题。</li>
+            </ul>
+            <h3>朋友点开之后</h3>
+            <ul>
+              <li>先看图 5 的封面 2 秒，再进入图 6 这一段的正文。</li>
+              <li>可以一张张看，也可以自动播放这一段里的照片。</li>
+              <li>点返回回到整本目录。登录之后，按第一版规则可以管理全部旅程，不限于这一段。</li>
+            </ul>
+            <div class="risk">第一版不做访问密码。拿到这张卡片的人就能打开这一段。朋友登录之后如果也能改，请在这张图确认；如果只能看，回复「图10朋友只能看」。</div>
+            <div class="ask">确认这张：回复「图10符合」，或直接说要改什么。</div>
+          </div>
+        </div>
+      </article>
+
+      <article class="figure" id="fig-11">
+        <div class="kicker">图 11</div>
+        <h2>把一张照片分享给朋友</h2>
+        <div class="figure-grid">
+          <div class="stage">
+            <div>
+              <div class="phone"><div class="screen chat" style="min-height:420px;">
+                <div class="status"><span>9:41</span><span class="right">5G <span class="battery"><i></i></span></span></div>
+                <div class="nav"><span class="back">〈</span><span class="title">微信好友</span><span class="capsule"><span class="dots">···</span><span class="ring"></span></span></div>
+                <div class="msg">
+                  <div class="ava">禾</div>
+                  <div class="mp">
+                    <div class="mp-head"><span class="mp-dot">途</span>我们的旅途</div>
+                    <div class="mp-title">台阶很多，你走得很慢。</div>
+                    <div class="mp-img"><div class="scene s-temple"></div></div>
+                  </div>
+                </div>
+              </div></div>
+              <p class="stage-cap">有简介时，卡片标题用简介</p>
+            </div>
+            <div>
+              <div class="phone"><div class="screen viewer" style="min-height:640px;">
+                <div class="status"><span>9:41</span><span class="right">5G <span class="battery"><i></i></span></span></div>
+                <div class="nav"><span class="back">〈</span><span class="title">1 / 1</span><span class="capsule"><span class="dots">···</span><span class="ring"></span></span></div>
+                <div class="photo-full"><div class="scene s-temple"></div><span class="oncap">台阶很多，你走得很慢。</span></div>
+                <div class="v-bottom">
+                  <p class="trip-name">京都初雪</p>
+                  <div class="dock2">
+                    <span>管理</span>
+                    <span>分享这张</span>
+                  </div>
+                </div>
+              </div></div>
+              <p class="stage-cap">点开卡片后只落在这一张上，不能滑到同一次旅行的其他照片</p>
+            </div>
+          </div>
+          <div class="spec">
+            <h3>这屏做什么</h3>
+            <p>分享的单位是一张照片，不是整段旅程。</p>
+            <h3>卡片</h3>
+            <ul>
+              <li>图片就是这一张照片。</li>
+              <li>有简介时，标题用简介。没有简介时，标题用这段旅程的标题。</li>
+            </ul>
+            <h3>点开之后</h3>
+            <ul>
+              <li>只看到这一张，页码是 1 / 1。</li>
+              <li>有简介时，简介悬浮在这张照片的左下角。下面用小字标出它属于哪一段。没有简介就不显示简介。</li>
+              <li>不能左右滑到其他照片，也没有自动播放。</li>
+              <li>不先播放整段封面。</li>
+            </ul>
+            <div class="ask">确认这张：回复「图11符合」，或直接说要改什么。如果你希望从一张照片还能滑完整段，在这里说。</div>
+          </div>
+        </div>
+      </article>
+
+      <article class="figure" id="fig-12">
+        <div class="kicker">图 12</div>
+        <h2>我的</h2>
+        <div class="figure-grid">
+          <div class="stage">
+            <div>
+              <div class="phone"><div class="screen auto">
+                <div class="status"><span>9:41</span><span class="right">5G <span class="battery"><i></i></span></span></div>
+                <div class="nav"><span></span><span class="title">我的</span><span class="capsule"><span class="dots">···</span><span class="ring"></span></span></div>
+                <div class="me-head">
+                  <div class="big-ava">禾</div>
+                  <div><b>黄静</b></div>
+                </div>
+                <div class="stats">
+                  <div class="stat"><b>2</b><span>段旅程</span></div>
+                  <div class="stat"><b>60</b><span>张照片</span></div>
+                </div>
+                <div class="vow">
+                  <div class="face">(♡˙︶˙♡)</div>
+                  <div class="line">这是我和黄静女士一起走过的路</div>
+                  <div class="hearts">♡ ♡ ♡</div>
+                </div>
+                <div class="ghost-btn">设置</div>
+                <div class="text-danger">退出登录</div>
+                <div class="tabs">
+                  <div>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 4h10a2 2 0 0 1 2 2v14l-7-3-7 3V6a2 2 0 0 1 2-2z"/></svg>
+                    旅程
+                  </div>
+                  <div class="on">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="9" r="3"/><path d="M6 19c1.2-2.5 3-3.8 6-3.8S16.8 16.5 18 19"/></svg>
+                    我的
+                  </div>
+                </div>
+              </div></div>
+              <p class="stage-cap">点段旅程或张照片，进入旅程目录。爱心下面进入设置</p>
+            </div>
+            <div>
+              <div class="phone" style="margin-top:18px;"><div class="screen auto">
+                <div class="status"><span>9:41</span><span class="right">5G <span class="battery"><i></i></span></span></div>
+                <div class="nav"><span class="back">〈</span><span class="title">设置</span><span class="capsule"><span class="dots">···</span><span class="ring"></span></span></div>
+                <div class="field-label">文字大小</div>
+                <p class="intro-line">这是我和黄静女士一起走过的路</p>
+                <div class="slider-fake"><i></i></div>
+                <p class="intro-line">拖到最右边，大约是现在的六倍。</p>
+                <div class="field-label">背景图</div>
+                <p class="intro-line">每个微信一张，铺在所有界面后面。不选就用原来的底色。</p>
+                <div class="solid-btn">选择背景图</div>
+                <div class="text-danger">恢复默认背景</div>
+                <div class="field-label">入场动画背景</div>
+                <p class="intro-line">上传到云，所有人看到同一张。不选就是米色。</p>
+                <div class="solid-btn">选择入场背景</div>
+                <div class="field-label">下载全部旅程</div>
+                <div class="solid-btn">下载全部旅程</div>
+                <div class="field-label">旅程分类</div>
+                <p class="intro-line">只有超级用户能看见。可以新增分类并选颜色，再把一段旅程改过去。</p>
+              </div></div>
+              <p class="stage-cap">字号和界面背景只属于当前这个微信。入场动画背景上传到云，所有人一样</p>
+            </div>
+          </div>
+          <div class="spec">
+            <h3>这屏做什么</h3>
+            <p>看当前是哪个微信用户。全部旅程的压缩包改在设置里下载。</p>
+            <h3>画面</h3>
+            <ul>
+              <li>头像和昵称用当前这个微信自己的。点头像，从微信提供的头像里选。点名字，用键盘上方带出的微信昵称。没填过时，不显示成「微信用户」和灰色默认头像。同一个微信在 users 表里只保留一条。选头像或昵称时更新这一条，并写入 openid、wechatId，两个值都是微信发给小程序的 openid，不会每次登录再新建一条。</li>
+              <li>旅程段数、照片张数。点「段旅程」或「张照片」，都进入图 2 旅程目录。</li>
+              <li>下载按钮上方，用颜文字 (♡˙︶˙♡) 写「这是我和黄静女士一起走过的路」，下面点三颗爱心。</li>
+              <li>爱心下面有「设置」，点进去是单独一页，不是底部标签。</li>
+              <li>退出登录。</li>
+            </ul>
+            <h3>设置</h3>
+            <ul>
+              <li>文字大小用进度条拖。左边是现在的大小，最右边大约是六倍。拖的时候马上能看到，示例句子是「这是我和黄静女士一起走过的路」。松手后记住。</li>
+              <li>背景图每个微信一张，铺在所有界面后面。导航栏是透的，底部标签是半透的，这样背景能透出来。不选时，各界面仍用原来的底色。选过之后可以「恢复默认背景」。</li>
+              <li>入场动画背景在同一页另选一张。这张上传到云，所有人打开时看到的是同一张，铺在入场动画后面。不选时仍是米色。可以「恢复米色背景」。它不替换每个人自己的界面背景。</li>
+              <li>「下载全部旅程」在这一页。点下去之后，把现在能看到的旅程打成一个压缩包。封面和照片一次同时取 10 个，取完这一批就写入压缩包并放开内存，不再把全部照片堆到最后一起打包。一段旅程一个文件夹，文件夹用这段的标题命名。文件夹里有封面、按顺序排列的照片，以及一份文字：标题、时间、地点、想说的话。照片用长边大约 1600 的预览图，不是原图，所以压缩包会小很多。某张照片有简介时，写在对应照片旁边。视频仍放原来的视频。实况的短视频不放进这个压缩包。单张保存到相册仍是原文件。打包时能看到下载进度。打好后说明文件名是「我们的旅途.zip」。手机微信不能选文件夹，发给文件传输助手，再从聊天里保存到手机。电脑微信可以自己选文件夹。失败可以再点一次。这是下载到自己的手机，不是分享给朋友。</li>
+              <li>字号和背景都跟着当前登录的微信。换一个微信，就是另一套。没连上云时，先记在这台手机里。</li>
+              <li>超级用户（openid of_cmxnZnDVb6aXZKS91q-stvoOs）在这一页还能看到所有登录过的 openid，点右边在 admin 和 guest 之间切换。这个身份记在 users 表的 role 字段。其他人看不到这一块。</li>
+              <li>同一页里，只有超级用户能看到「旅程分类」。可以写一个新名字，点一个颜色，再点「新增分类」。每一段旅程右边能选分类，选完直接写进这段旅程。目录里不同分类各占一行，写出分类名字。其他人只能看到分类和这个顺序，不能改。</li>
+            </ul>
+            <div class="ask">确认这张：回复「图12符合」，或直接说要改什么。</div>
+          </div>
+        </div>
+      </article>
+
+      <article class="figure" id="fig-13">
+        <div class="kicker">图 13</div>
+        <h2>编辑旅程，更换封面</h2>
+        <div class="figure-grid">
+          <div class="stage">
+            <div>
+              <div class="phone"><div class="screen auto">
+                <div class="status"><span>9:41</span><span class="right">5G <span class="battery"><i></i></span></span></div>
+                <div class="nav"><span class="back">〈</span><span class="title">编辑旅程</span><span class="capsule"><span class="dots">···</span><span class="ring"></span></span></div>
+                <div class="cover-edit">
+                  <div class="scene s-kyoto"></div>
+                  <span class="replace">更换封面</span>
+                </div>
+                <div class="field-label">标题</div>
+                <div class="field">京都初雪</div>
+                <div class="field-label">时间</div>
+                <div class="row2"><div class="field">2026.01.12</div><div class="field">2026.01.15</div></div>
+                <div class="field-label">地点</div>
+                <div class="field">京都</div>
+                <div class="field-label">标题下面想说的话</div>
+                <div class="field area">下了火车就在下雪。你把围巾分我一半，我们沿着鸭川走，谁都没有急着去下一个地方。</div>
+                <div class="solid-btn">保存</div>
+                <div class="text-danger">删除这段旅程</div>
+              </div></div>
+              <p class="stage-cap">从正文点标题进来</p>
+            </div>
+            <div>
+              <div class="phone"><div class="screen" style="min-height:640px;">
+                <div class="status"><span>9:41</span><span class="right">5G <span class="battery"><i></i></span></span></div>
+                <div class="nav"><span class="back">〈</span><span class="title">编辑旅程</span><span class="capsule"><span class="dots">···</span><span class="ring"></span></span></div>
+                <div class="sheet-mask">
+                  <div class="sheet">
+                    <div>从相册另选一张做封面</div>
+                    <div>从这段旅程的照片里选</div>
+                    <div class="cancel">取消</div>
+                  </div>
+                </div>
+              </div></div>
+              <p class="stage-cap">点「更换封面」之后</p>
+            </div>
+          </div>
+          <div class="spec">
+            <h3>这屏做什么</h3>
+            <p>改这一册的封面、标题、时间、地点和那段话，或者删掉整册。</p>
+            <h3>操作</h3>
+            <ul>
+              <li>「从相册另选一张」上传的图只做封面，不进入照片列表。</li>
+              <li>「从这段照片里选」会铺开已有照片，点一张成为封面，那张照片还在正文里。</li>
+              <li>保存后回到正文。封面已换的话，下次从目录点开，图 5 用新封面。</li>
+              <li>删除前再问一次：「删除这段旅程？其中的照片也会一起删除，而且不能恢复。」</li>
+            </ul>
+            <h3>规则</h3>
+            <ul>
+              <li>和新建一样，标题、时间必填，结束日期不能早于开始日期。</li>
+              <li>第一版没有回收站。</li>
+            </ul>
+            <div class="ask">确认这张：回复「图13符合」，或直接说要改什么。</div>
+          </div>
+        </div>
+      </article>
+
+      <article class="figure" id="fig-14">
+        <div class="kicker">图 14</div>
+        <h2>删除这张照片</h2>
+        <div class="figure-grid">
+          <div class="stage">
+            <div>
+              <div class="phone"><div class="screen viewer" style="min-height:640px;">
+                <div class="status"><span>9:41</span><span class="right">5G <span class="battery"><i></i></span></span></div>
+                <div class="nav"><span class="back">〈</span><span class="title">2 / 24</span><span class="capsule"><span class="dots">···</span><span class="ring"></span></span></div>
+                <div class="photo-full"><div class="scene s-temple"></div></div>
+                <div class="sheet-mask">
+                  <div class="sheet">
+                    <div>修改简介</div>
+                    <div>删除这张照片</div>
+                    <div class="cancel">取消</div>
+                  </div>
+                </div>
+              </div></div>
+              <p class="stage-cap">在图 7 点「管理」。修改简介会进入图 9</p>
+            </div>
+          </div>
+          <div class="spec">
+            <h3>这屏做什么</h3>
+            <p>处理这一张照片的删除。增加或修改简介不在这里完成，点「修改简介」进入图 9。</p>
+            <h3>操作</h3>
+            <ul>
+              <li>点「修改简介」，打开图 9，只带这一张照片和它现在的简介。</li>
+              <li>删除前再问：「删除这张照片？删除后不能恢复。」</li>
+              <li>删除后回到正文。如果删的是当前封面所依据的那张照片，封面按前面的规则退回。</li>
+            </ul>
+            <div class="ask">确认这张：回复「图14符合」，或直接说要改什么。</div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="section" id="rules">
+      <h2>规则汇总</h2>
+      <h3>计时</h3>
+      <ul>
+        <li>封面：图片显示出来之后停留 2 秒，只播放一遍，然后进入正文。轻点画面可以立刻进入，不必等满 2 秒。</li>
+        <li>自动播放：每一张显示出来之后停留 2 秒，向左滑到下一张，到最后一张停止。</li>
+        <li>手动观看没有计时，完全靠左右滑。</li>
+      </ul>
+      <h3>空内容不占位置</h3>
+      <ul>
+        <li>没写的话，正文标题下面直接是时间。</li>
+        <li>没写地点，时间下面直接是照片。</li>
+        <li>某张照片没有简介，不在照片上叠字，也不另起一行。</li>
+      </ul>
+      <h3>照片简介放在哪</h3>
+      <ul>
+        <li>有简介时，悬浮在这张照片自己的左下角。图 6 的大图、小图、四图，以及图 7、图 8，都是这样。</li>
+        <li>简介不单独占一行，也不把照片往上挤。</li>
+      </ul>
+      <h3>旅程分类</h3>
+      <ul>
+        <li>一开始有两种。红点是唐鸿坤和黄静的旅程，黄点是唐鸿坤的旅程。没写过分类的按红点。超级用户可以再新增分类，并给它选一个颜色。</li>
+        <li>目录三种布局都按分类隔开。每一类上面一行写出名字。红点和黄点在最上面，新分类在后面。同一类里仍按出发日期从新到旧，再用年份分组。</li>
+        <li>只有超级用户能在设置里新增分类、选择颜色，并把一段旅程改到某个分类。切换后直接写进这段旅程。目录里不同分类隔开一行，显示分类名字。红点和黄点在最上面，新分类在后面。</li>
+      </ul>
+      <h3>保存到相册</h3>
+      <ul>
+        <li>图 6 勾选后可以一次把多张存进自己的手机相册。图 7 的「保存」只存当前这一张。</li>
+        <li>存的是原文件。视频存成视频。这是写进相册，不是图 12 那个压缩包，也不是分享给朋友。</li>
+      </ul>
+      <h3>跟着滑动还留在屏幕上的</h3>
+      <ul>
+        <li>图 2：标题「唐鸿坤和黄静的旅程」，以及「和你走过的路」、布局按钮、地点下拉，一起留在上方。下拉列表打开后也贴着按钮，不跟着列表滚走。</li>
+        <li>图 6：导航栏上的地点（地点空着就用标题）和左边的返回按钮，留在上方。</li>
+      </ul>
+      <h3>每个人自己的样子</h3>
+      <ul>
+        <li>图 12 点头像，选用微信头像。点名字，用键盘带出的微信昵称。没填过时，不用灰色默认头像，也不写「微信用户」。</li>
+        <li>图 12 的设置里可以改文字大小，最大大约六倍；也可以设一张背景图。字号和背景只属于当前这个微信，铺在所有界面。不设背景时，各界面仍用原来的底色。入场动画背景另外上传到云，所有人看到同一张。</li>
+      </ul>
+      <h3>分享范围</h3>
+      <ul>
+        <li>分享整段：对方从这一段的封面进入。guest 只能看到普通权限的文字、时间和照片；这段如果是隐藏的，guest 打不开。admin 仍能看全部。</li>
+        <li>分享一张：对方看到这一张和它的简介。这张或它所在的旅程是隐藏时，guest 打不开。</li>
+        <li>第一版只做转发给微信好友，不做发到朋友圈。</li>
+        <li>卡片没有密码。</li>
+      </ul>
+      <h3>删除</h3>
+      <ul>
+        <li>删除照片，只少这一张。</li>
+        <li>删除旅程，这段里的照片一起删除。</li>
+        <li>两次操作都要再确认一次，确认后不能恢复。</li>
+      </ul>
+      <h3>失败时</h3>
+      <ul>
+        <li>没有网络时，不能新建、上传和保存。已经打开在屏幕上的内容仍可看完这一次。</li>
+        <li>某一张照片加载失败，那个位置写「没有加载出来」，可以点重试。</li>
+        <li>朋友打开一个已经删掉的分享：整段不见了就写「这段旅程已经不在了」；单张不见了就写「这张照片已经不在了」。</li>
+      </ul>
+    </section>
+
+    <section class="section" id="data">
+      <h2>数据放在哪里</h2>
+      <p>因为不同微信用户要看到同一本，旅程、文字和照片都放在云端。第一版先用微信云开发。</p>
+      <p>页面对应这些界面：登录、入场动画、目录、新建与编辑、封面 2 秒、正文、单张查看与自动播放、上传、我的、设置。封面那 2 秒是进入正文前的一个状态，对外表现按图 5。</p>
+    </section>
+
+    <section class="section" id="scope">
+      <h2>第一版做这些</h2>
+      <ul>
+        <li>微信登录。用户权限是 admin 或 guest，记在 users 表的 role 上，默认 guest。超级用户固定为 admin，并在设置里切换其他人的权限。旅程和照片默认普通，admin 可改为隐藏，guest 只能看到普通内容。</li>
+        <li>每次打开先播入场动画：空心爱心正中写 (♡˙︶˙♡)、宝子 爱你、♡　♡　♡，小爱心从下方升起，上方有烟花。播完才进目录，选照片时不重播。入场背景可在设置里换成自己的图，上传到云后所有人一样；不换仍是米色。</li>
+        <li>旅程目录、新建、编辑、删除。目录可按大图、方块、按年看，标题和工具行悬浮。地点下拉滚到这段在当前布局里的位置。每一段自己标已上传或未上传。封面右下角用圆点标分类。不同分类隔开一行，写出分类名字。红点是唐鸿坤和黄静的旅程，黄点是唐鸿坤的旅程，这两类在上面，新分类在后面。只有超级用户能在设置里新增分类、选颜色，并把旅程改到某个分类，改完直接写进这段旅程。</li>
+        <li>每段独立的自定义封面。</li>
+        <li>自定义文字、时间、地点。</li>
+        <li>新建时批量上传照片或视频，默认没有简介。微信相册每次最多 20 个，选完回到当前页，想再加再点一次。微信还没交原图时转圈提示。预览小图一次同时压缩 4 张。每张单独写简介。苹果实况照片按相册交出来的原文件上传，不再转成 JPEG；页面上仍显示一张能看的预览。之后用图 9 一次处理一张，可以上传、换图，以及增加或修改简介。</li>
+        <li>正文照片可以大图、小图（一行两张）、四图（一行四张）。可以点「选择」勾选多张，一起下载到相册、删除、写成同一条简介；admin 还可以一起设为隐藏或普通。一张张看的时候也可以把当前这张保存到相册。长按可调整顺序，拖到底部可以删除或写简介；admin 还可以切换这张照片的普通或隐藏。长按时手机不震动。简介悬浮在照片左下角。</li>
+        <li>设置里可以改文字大小和每人一张背景图，也可以换入场动画背景，还可以把全部旅程打包成压缩包下载。入场背景上传到云，所有人看到同一张。超级用户还能在设置里改别人的 admin 或 guest，以及旅程分类。</li>
+        <li>点开后封面 2 秒，再读正文。</li>
+        <li>一张张看时可以把当前照片存进相册。自动播放时照片每张 2 秒，视频则播完再换下一张。</li>
+        <li>按整段分享，或按一张照片分享给微信好友。</li>
+      </ul>
+      <h3>先不做</h3>
+      <ul>
+        <li>地图、评论、点赞。</li>
+        <li>朋友圈分享、分享密码、回收站。</li>
+        <li>在目录里拖拽给旅程排序、搜索、按人筛选「只看我传的」。一段旅程里的照片可以在图 6 长按拖动调整顺序。</li>
+        <li>会员、广告。</li>
+      </ul>
+    </section>
+
+    <section class="section" id="open">
+      <h2>已经定下来的</h2>
+      <ul>
+        <li>封面展示时可以轻点跳过，立刻进入正文。</li>
+        <li>第一版数据先用微信云开发。</li>
+        <li>其余界面按现在的稿子。「下载全部旅程」放在设置里，按钮下不再放说明文字。设置、入场动画、目录悬浮和地点下拉、正文三种照片布局、简介位置，都写在对应的图和上面的规则里。</li>
+      </ul>
+      <p>已经按界面改过、并写进本文的还有这些：小程序名字用「我们的旅途」，目录标题用「唐鸿坤和黄静的旅程」；目录按分类隔开并写出名字，红点和黄点在上，新分类在后；点空白处会冒出小爱心，按住不放就一直冒；自动播放到最后一张停下，视频则等播完再换下一张；分享单张时不能滑到其他照片；第一版只转发给微信好友。用户是 admin 或 guest。照片可以存进手机相册。苹果实况照片按原文件上传和下载。</p>
+    </section>
+
+    <section class="section" id="check">
+      <h2>确认清单</h2>
+      <table class="checklist">
+        <thead><tr><th>图</th><th>界面</th><th>你的结论</th></tr></thead>
+        <tbody>
+          <tr><td>图 1</td><td>微信登录</td><td>没有本机记录时先到这屏。微信登录同时上传头像和昵称，已有该微信则更新，没有则创建</td></tr>
+          <tr><td>图 2</td><td>旅程目录</td><td>符合。三种布局；地点下拉滚到当前位置；标题和工具行悬浮。不同分类隔开一行并写出名字。封面右下角是分类颜色。已上传右边仅 admin 可切换这段普通或隐藏。从正文返回时不重新加载目录和封面</td></tr>
+          <tr><td>图 3</td><td>目录为空</td><td>符合</td></tr>
+          <tr><td>图 4</td><td>新建旅程</td><td>符合。地点下面可以选择分类，默认是唐鸿坤和黄静的旅程。可批量选照片或视频，默认没有简介。实况按原文件上传</td></tr>
+          <tr><td>图 5</td><td>封面展示 2 秒</td><td>符合，支持轻点跳过</td></tr>
+          <tr><td>图 6</td><td>旅程正文</td><td>符合。大图、小图、四图；导航悬浮；简介在照片左下角；长按排序且不震动。勾选后可下载到相册、删除、写同一条简介。admin 可批量隐藏，拖到底部也可切换照片权限。进入上传页或点开照片再返回，不清除这段已显示的照片</td></tr>
+          <tr><td>图 7</td><td>一张一张看</td><td>符合。简介悬浮在照片左下角。每张照片在右下角用小字显示上传时间，以前没单独记的用写入时间。双指可放大当前这张，放大后拖动，捏回或双击还原。可以保存当前这张到相册。视频在这里播放</td></tr>
+          <tr><td>图 8</td><td>自动播放</td><td>符合。简介同样悬浮在照片左下角。照片 2 秒一张，视频播完再换</td></tr>
+          <tr><td>图 9</td><td>单独处理一张照片</td><td>符合。从正文上传时可一次多张，每张单独写简介。可以拍照，拍完先放在这一页，点保存再上传。支持视频。实况不转成 JPEG</td></tr>
+          <tr><td>图 10</td><td>分享整段旅程</td><td>符合</td></tr>
+          <tr><td>图 11</td><td>分享一张照片</td><td>符合。打开后简介在照片左下角</td></tr>
+          <tr><td>图 12</td><td>我的</td><td>符合。微信头像和昵称、颜文字、设置（字号、每人一张背景、超级用户切换 admin/guest、超级用户新增分类并改旅程分类）、下载压缩包</td></tr>
+          <tr><td>图 13</td><td>编辑与更换封面</td><td>符合</td></tr>
+          <tr><td>图 14</td><td>删除这张照片</td><td>符合</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+</div>
+<script>
+  (function () {
+    var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    document.querySelectorAll("[data-timer='2']").forEach(function (box) {
+      var bar = box.querySelector("i");
+      var screen = box.closest(".screen");
+      var text = screen ? screen.querySelector(".js-readout") : null;
+      if (reduced) {
+        bar.style.width = "100%";
+        if (text) text.textContent = "2.0 / 2.0 秒";
+        return;
+      }
+      var t0 = performance.now();
+      function frame(now) {
+        var p = ((now - t0) % 2000) / 2000;
+        bar.style.width = (p * 100) + "%";
+        if (text) text.textContent = (p * 2).toFixed(1) + " / 2.0 秒";
+        requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    });
+  })();
+</script>
+</body>
+</html>

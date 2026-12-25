@@ -1,0 +1,16 @@
+<page-meta page-style="{{pageStyle}}" />
+<view
+  class="charm-root {{hasBg ? 'has-bg' : ''}}"
+  bindtap="onCharmTap"
+  bindtouchstart="onCharmStart"
+  bindlongpress="onCharmHold"
+  bindtouchend="onCharmEnd"
+  bindtouchcancel="onCharmEnd"
+>
+<nav-bar title="我们的旅途" />
+<view class="box">
+  <view class="text song">{{text}}</view>
+  <view class="solid-btn home" catchtap="goHome" catchlongpress="onCharmSwallow">回到目录</view>
+</view>
+<charm-layer show="{{splashOn}}" hearts="{{hearts}}" binddone="onSplashDone" />
+</view>

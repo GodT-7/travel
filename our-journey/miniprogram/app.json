@@ -1,0 +1,46 @@
+{
+  "pages": [
+    "pages/login/login",
+    "pages/catalog/catalog",
+    "pages/mine/mine",
+    "pages/settings/settings",
+    "pages/trip-form/trip-form",
+    "pages/cover/cover",
+    "pages/trip/trip",
+    "pages/viewer/viewer",
+    "pages/photo-form/photo-form",
+    "pages/cover-pick/cover-pick",
+    "pages/missing/missing"
+  ],
+  "window": {
+    "navigationStyle": "custom",
+    "navigationBarTextStyle": "black",
+    "navigationBarBackgroundColor": "#f7f3ec",
+    "backgroundColor": "#f7f3ec",
+    "backgroundTextStyle": "dark"
+  },
+  "tabBar": {
+    "custom": true,
+    "color": "#8a7d70",
+    "selectedColor": "#a33b32",
+    "backgroundColor": "#fffdf9",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/catalog/catalog",
+        "text": "旅程"
+      },
+      {
+        "pagePath": "pages/mine/mine",
+        "text": "我的"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "usingComponents": {
+    "nav-bar": "/components/nav-bar/nav-bar",
+    "action-sheet": "/components/action-sheet/action-sheet",
+    "charm-layer": "/components/charm-layer/charm-layer"
+  }
+}

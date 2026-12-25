@@ -1,0 +1,130 @@
+.head {
+  display: flex;
+  align-items: center;
+  gap: 24rpx;
+  padding: 36rpx 32rpx;
+}
+
+.avatar-btn {
+  position: relative;
+  width: 116rpx;
+  height: 116rpx;
+  padding: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  flex: none;
+  line-height: 1;
+}
+
+.avatar {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 116rpx;
+  height: 116rpx;
+  border-radius: 50%;
+}
+
+.avatar.live {
+  z-index: 1;
+}
+
+.fallback {
+  background: #3d6a56;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: calc(44rpx * var(--fs, 1));
+}
+
+.name-box {
+  position: relative;
+  min-width: 180rpx;
+  min-height: 52rpx;
+}
+
+.nick {
+  font-size: calc(36rpx * var(--fs, 1));
+  font-weight: 650;
+  height: 56rpx;
+  min-width: 280rpx;
+}
+
+.nick-ph {
+  color: #8a7d70;
+  font-weight: 500;
+}
+
+.hint, .label {
+  color: #6f6458;
+  font-size: calc(26rpx * var(--fs, 1));
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16rpx;
+  margin: 0 32rpx;
+}
+
+.stat {
+  background: #fff;
+  border: 1rpx solid #e4dacb;
+  border-radius: 24rpx;
+  padding: 24rpx;
+}
+
+.num {
+  font-size: calc(52rpx * var(--fs, 1));
+  line-height: 1.2;
+}
+
+.setting-btn {
+  margin: 36rpx 32rpx 0;
+  height: 80rpx;
+  border-radius: 24rpx;
+  border: 1rpx solid #a33b32;
+  color: #a33b32;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: calc(30rpx * var(--fs, 1));
+  background: rgba(255, 253, 249, 0.9);
+}
+
+.cloud-note {
+  margin: 20rpx 32rpx 0;
+  color: #6f6458;
+  font-size: calc(24rpx * var(--fs, 1));
+}
+
+.vow {
+  margin: 36rpx 40rpx 0;
+  text-align: center;
+}
+
+.face {
+  color: #a33b32;
+  font-size: calc(36rpx * var(--fs, 1));
+  letter-spacing: 0.04em;
+  line-height: 1.4;
+}
+
+.line {
+  margin-top: 8rpx;
+  color: #221c16;
+  font-size: calc(30rpx * var(--fs, 1));
+  line-height: 1.6;
+}
+
+.hearts {
+  margin-top: 6rpx;
+  color: #a33b32;
+  font-size: calc(28rpx * var(--fs, 1));
+  letter-spacing: 0.2em;
+}
+
+.tab-space {
+  height: calc(140rpx + env(safe-area-inset-bottom));
+}

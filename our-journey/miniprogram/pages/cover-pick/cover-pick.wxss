@@ -1,0 +1,19 @@
+.intro, .empty {
+  margin: 12rpx 32rpx 24rpx;
+  color: #6f6458;
+  font-size: calc(26rpx * var(--fs, 1));
+  line-height: 1.6;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 8rpx;
+  padding: 0 16rpx 32rpx;
+}
+
+.grid image {
+  width: 100%;
+  height: 220rpx;
+  background: #efe8dc;
+}
